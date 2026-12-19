@@ -1,8 +1,8 @@
 # 小丸童樂園
 
-手繪遊樂園風格的作品集地圖，點設施或門票就能開啟各個作品。
+**🎡 進入樂園：<https://wanwanhsieh.github.io/xiaowantong-park/>**
 
-線上網址：https://wanwanhsieh.github.io/xiaowantong-park/
+手繪遊樂園風格的作品集地圖，點設施或門票就能開啟各個作品。
 
 ## 新增作品
 
