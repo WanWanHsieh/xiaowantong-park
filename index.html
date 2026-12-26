@@ -4,320 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小丸童樂園</title>
-<meta name="claude:search" content="小丸童樂園：一張手繪墨線風格、有動畫的遊樂園導覽地圖，米白紙底、黑色手繪線條配上錯位的青綠、沙黃、磚紅色塊，像手繪印刷的樂園地圖。八個網站作品畫成摩天輪、城堡、K 線雲霄飛車、旋轉木馬、白板教室、帳篷、咖啡杯和小火車，點設施或路牌就開啟網站。下方有手繪邊框的門票清單。">
+<meta name="description" content="小丸童樂園的立體版：可以旋轉、縮放的手繪風遊樂園，每個設施是一個作品。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#fbf4e4;--ink:#1f1b18;--soft:#5e554c;--teal:#2b8a8a;--sand:#e9b874;--red:#b8323a;--pink:#ec9a96;--card:#fffaf0}
+:root{color-scheme:light;--paper:#fbf4e4;--ink:#1f1b18;--soft:#5e554c;--teal:#2b8a8a;--sand:#e9b874;--red:#b8323a;--card:#fffaf0;
+ --hand:"LXGW WenKai TC","Noto Sans TC",sans-serif;--wob:18px 6px 16px 5px/6px 16px 5px 18px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.hand{font-family:"LXGW WenKai TC","Noto Sans TC",cursive}
-header{padding:26px max(5vw,16px) 0;max-width:1300px;margin:0 auto}
-h1{margin:0;font:900 clamp(40px,7vw,68px)/1.1 "Chiron GoRound TC","Noto Sans TC",sans-serif;color:var(--red);letter-spacing:.06em;
- text-shadow:4px 4px 0 var(--teal)}
-header p{margin:6px 0 0;font:400 19px "LXGW WenKai TC","Noto Sans TC",sans-serif;color:var(--soft)}
-.to3d{display:inline-block;margin-left:10px;padding:1px 14px;color:var(--ink);background:var(--sand);text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:18px 6px 16px 5px/6px 16px 5px 18px;box-shadow:3px 3px 0 var(--ink)}
-.to3d:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
-.to3d:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
-.brush{display:block;width:100%;height:16px;margin:10px 0 0}
-.map{padding:8px max(2vw,8px) 0;max-width:1300px;margin:0 auto}
-.map svg{display:block;width:100%;height:auto}
-.ride,.sign{cursor:pointer}
-.ride:focus,.sign:focus{outline:none}
-.lift{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.ride:hover .lift,.ride:focus-visible .lift,.ride.on .lift{transform:translateY(-8px)}
-.sign .pl{transition:transform .2s}
-.sign:hover .pl,.sign.on .pl{transform:translateY(-3px)}
-.ride:focus-visible .lift{outline:none}
-/* intro: lines draw in, colour fades in */
-.intro path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:dr 1.4s ease-out forwards;animation-delay:var(--dl,0s)}
-.intro .f,.intro text{opacity:0;animation:fi .7s ease forwards;animation-delay:calc(var(--dl,0s) + .8s)}
-@keyframes dr{to{stroke-dashoffset:0}}
-@keyframes fi{to{opacity:1}}
-/* looping motion */
-.spin{transform-box:view-box;animation:spin 36s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bob{animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-9px)}}
-.chug{animation:chug .45s steps(2) infinite}
-@keyframes chug{50%{transform:translateY(-2px)}}
-.puff{transform-box:fill-box;transform-origin:center;animation:puff 2.6s ease-out infinite}
-@keyframes puff{0%{transform:translate(0,10px) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(-34px,-46px) scale(1.5);opacity:0}}
-.wave{transform-box:fill-box;transform-origin:left center;animation:wave 1.1s ease-in-out infinite alternate}
-@keyframes wave{to{transform:skewY(10deg) scaleX(.82)}}
-.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}
-@keyframes tw{50%{transform:scale(.45) rotate(30deg);opacity:.4}}
-.halo{animation:halo 2.2s ease-in-out infinite}
-@keyframes halo{50%{opacity:.55}}
-.fly{animation:fly 28s linear infinite}
-@keyframes fly{from{transform:translateX(-950px)}to{transform:translateX(450px)}}
-.flap{transform-box:fill-box;transform-origin:center;animation:flap .5s ease-in-out infinite alternate}
-@keyframes flap{to{transform:scaleY(.4)}}
-.wob{transform-box:fill-box;transform-origin:center bottom;animation:wob 1.5s ease-in-out infinite alternate}
-@keyframes wob{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.jet{transform-box:fill-box;transform-origin:center bottom;animation:jet .9s ease-in-out infinite alternate}
-@keyframes jet{from{transform:scaleY(.75)}to{transform:scaleY(1.12)}}
-.rip{transform-box:fill-box;transform-origin:center;animation:rip 3s ease-out infinite}
-@keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(1.25);opacity:0}}
-@media (prefers-reduced-motion:reduce){.lift,.sign .pl,.tk{transition:none}.spin,.bob,.chug,.puff,.wave,.tw,.halo,.fly,.flap,.wob,.jet,.rip{animation:none}}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1300px;margin:0 auto}
-.sec{display:flex;flex-direction:column;align-items:flex-end}
-h2{margin:0;font:700 clamp(30px,4vw,44px)/1.1 "LXGW WenKai TC","Noto Sans TC",serif}
+.stage{position:relative;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:460px;overflow:hidden;background:#fbf4e4;transition:background .8s}
+.stage.night{background:#1d2b42}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view.grab{cursor:grabbing}#view.hit{cursor:pointer}
+.head{position:absolute;left:max(3vw,16px);top:18px;pointer-events:none;transition:opacity .4s}
+.focus .head{opacity:0}
+h1{margin:0;font:900 clamp(32px,5vw,60px)/1.1 "Chiron GoRound TC","Noto Sans TC",sans-serif;color:var(--red);letter-spacing:.06em;text-shadow:.06em .06em 0 var(--teal)}
+.head p{margin:6px 0 0;font:400 clamp(15px,1.6vw,19px)/1.4 var(--hand);color:var(--soft);transition:color .8s}
+.night .head p{color:#f3e6c8}.night h1{color:#f0a09b}
+.btn{font:700 16px/1.3 var(--hand);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:var(--wob);padding:8px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#fdeccb}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,a.tk:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.night .btn:focus-visible{outline-color:#fff}
+.tools{position:absolute;right:max(3vw,16px);top:22px;display:flex;gap:12px}
+.stops{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;overflow-x:auto;padding:10px max(3vw,16px) 16px;scrollbar-width:none;justify-content:safe center}
+.stops::-webkit-scrollbar{display:none}
+.stops .btn{flex:none;box-shadow:3px 3px 0 var(--c,var(--ink))}
+.stops .btn[aria-pressed=true]{background:var(--sand)}
+.info{position:absolute;right:max(3vw,16px);top:50%;width:320px;background:var(--card);border:2.5px solid var(--ink);border-radius:225px 14px 255px 14px/14px 255px 14px 225px;box-shadow:7px 6px 0 var(--c,var(--teal));padding:22px 24px 24px;
+ transform:translate(30px,-50%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s,visibility 0s .35s}
+.info.open{transform:translate(0,-50%);opacity:1;visibility:visible;transition-delay:0s}
+.info h2{margin:0 36px 0 0;font:700 27px/1.25 var(--hand)}
+.info .ride{margin:2px 0 0;font:700 17px/1.4 var(--hand);color:var(--soft)}
+.info .desc{margin:12px 0 18px;font-size:16px;color:var(--soft)}
+.info .close{position:absolute;right:14px;top:16px;width:40px;height:40px;padding:0;font-size:20px;box-shadow:none}
+.info .go{display:inline-block;background:var(--red);color:#fff;font-size:19px;padding:9px 22px}
+.info .go:hover{background:#9d262e}
+.info .soon{display:inline-block;font:700 16px/1.4 var(--hand);padding:5px 14px;border:2px dashed var(--ink);border-radius:var(--wob)}
+[hidden]{display:none!important}
+.msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;font:700 20px/1.6 var(--hand);background:var(--paper);color:var(--ink);transition:opacity .5s,visibility 0s .5s}
+.msg.done{opacity:0;visibility:hidden}
+.msg p{margin:0;max-width:26em}
+.band{padding:18px max(5vw,16px) 48px;max-width:1300px;margin:0 auto}
+.band>h2{margin:0;font:700 clamp(28px,4vw,44px)/1.2 var(--hand)}
 .lead{color:var(--soft);margin:14px 0 30px;font-size:17px}
 .tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px}
-.tk{display:grid;grid-template-columns:58px minmax(0,1fr);background:var(--card);color:inherit;text-decoration:none;min-height:150px;
- border:2.5px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:7px 6px 0 var(--c);transition:transform .2s;overflow:hidden}
+.tk{display:grid;grid-template-columns:58px minmax(0,1fr);background:var(--card);color:inherit;text-decoration:none;min-height:150px;border:2.5px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:7px 6px 0 var(--c);transition:transform .2s;overflow:hidden}
 a.tk:hover,a.tk:focus-visible{transform:rotate(-1deg) translateY(-3px)}
-a.tk:focus-visible{outline:3px dashed var(--ink);outline-offset:5px}
 .stub{background:var(--c);display:flex;align-items:center;justify-content:center;border-right:2.5px dashed var(--ink)}
-.stub b{writing-mode:vertical-rl;font:700 19px "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.15em;color:var(--ink)}
+.stub b{writing-mode:vertical-rl;font:700 19px var(--hand);letter-spacing:.15em}
 .tb{padding:14px 18px}
-.tb h3{margin:0;font:700 23px/1.25 "LXGW WenKai TC","Noto Sans TC",serif}
+.tb h3{margin:0;font:700 23px/1.25 var(--hand)}
 .tb p{margin:6px 0 10px;font-size:15px;color:var(--soft)}
-.tag{display:inline-block;font:700 15px "LXGW WenKai TC","Noto Sans TC",serif;padding:1px 12px;border:2px solid var(--ink);border-radius:20px 6px 18px 5px/6px 18px 5px 20px}
+.tag{display:inline-block;font:700 15px var(--hand);padding:1px 12px;border:2px solid var(--ink);border-radius:var(--wob)}
 footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:center}
-.mtool{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) 0;font:700 15px "LXGW WenKai TC","Noto Sans TC",sans-serif;color:var(--soft)}
-.mtool button{font:inherit;color:var(--ink);background:var(--w,#fffaf0);border:2px solid var(--ink);border-radius:18px 6px 16px 5px/6px 16px 5px 18px;padding:5px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;white-space:nowrap}
-.mtool button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 @media (max-width:760px){
- .mtool{display:flex}
- .map{padding:8px 6px 0}
- .map.zoom{overflow-x:auto;padding:8px 0 0;-webkit-overflow-scrolling:touch}
- .map.zoom svg{width:1000px;max-width:none}
+ .head{top:14px}.head p{display:none}
+ .tools{top:62px;left:16px;right:auto;gap:8px}
+ .tools .btn{font-size:15px;padding:6px 11px}
+ .stops{justify-content:flex-start}
+ .info{left:14px;right:14px;top:auto;bottom:76px;width:auto;padding:16px 18px 18px;transform:translateY(30px)}
+ .info.open{transform:none}
+ .info h2{font-size:23px}.info .desc{margin:8px 0 12px;font-size:15px;line-height:1.5}
 }
-.row{animation:row 10s ease-in-out infinite alternate}
-@keyframes row{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
-.drop{animation:drop 3.4s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes drop{0%,35%{transform:none}52%{transform:translateY(108px)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.row,.drop{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<header>
-<h1>小丸童樂園</h1>
-<p>點設施或路牌，就會開啟那個作品 <a class="to3d" href="3d.html">進入 3D 樂園</a></p>
-<svg class="brush" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 C120 5 300 6 520 5 C700 4 860 3 1000 2 L1000 11 C860 13 700 12 520 13 C300 14 120 12 0 11Z" fill="#1f1b18"/><path d="M40 8 L70 7 M300 6 L330 6 M760 5 L790 5" stroke="#fbf4e4" stroke-width="1.5"/></svg>
-</header>
-
-<div class="mtool"><span id="mtip">字太小可以放大地圖，或直接點下方門票</span><button type="button" id="zoomBtn" aria-pressed="false">放大地圖</button></div>
-<section class="map" aria-label="遊樂園地圖">
-<svg id="park" viewBox="0 0 1200 1370" role="group" aria-label="手繪遊樂園地圖，每個設施是一個作品，下方湖畔施工區放還沒上線的作品">
-<defs>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .5 0"/></filter>
-</defs>
-<rect width="1200" height="1370" fill="#fbf4e4"/>
-<rect width="1200" height="1370" filter="url(#grain)" opacity=".35"/>
-<g id="bg"></g>
-<g id="scene"></g>
-<g id="signs"></g>
-</svg>
+<main>
+<section class="stage" id="stage" aria-label="3D 遊樂園">
+ <canvas id="view" role="img" aria-label="立體遊樂園，每個設施是一個作品。可以用下方的站牌按鈕選擇設施。"></canvas>
+ <div class="head"><h1>小丸童樂園</h1><p>拖曳旋轉，滾輪縮放，點設施看作品</p></div>
+ <div class="tools">
+  <button class="btn" type="button" id="night" aria-pressed="false">夜晚</button>
+  <button class="btn" type="button" id="home">看全園</button>
+  <a class="btn" href="map.html">手繪地圖</a>
+ </div>
+ <nav class="stops" id="stops" aria-label="設施站牌"></nav>
+ <aside class="info" id="info" aria-live="polite">
+  <button class="btn close" type="button" id="close" aria-label="關閉，回到全園">✕</button>
+  <h2 id="iName"></h2><p class="ride" id="iRide"></p><p class="desc" id="iDesc"></p>
+  <a class="btn go" id="iGo" target="_blank" rel="noopener">進入作品</a><span class="soon" id="iSoon"></span>
+ </aside>
+ <div class="msg" id="msg"><p id="msgText">樂園準備開門…</p><a class="btn" id="msgLink" href="map.html">看手繪地圖</a></div>
 </section>
-
 <section class="band">
-<div class="sec">
-<h2>園區導覽</h2>
-<svg class="brush" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 C200 7 420 6 640 5 C800 4 920 3 1000 4 L1000 12 C900 13 780 12 640 13 C420 14 200 13 0 11Z" fill="#1f1b18"/></svg>
-</div>
-<p class="lead">點門票就能開啟作品。地圖下方的湖畔施工區放的是還沒上線的作品，所以沒有網址、不能點；上線後會搬進主園區。</p>
-<div class="tickets" id="list"></div>
+ <h2>園區導覽</h2>
+ <p class="lead">點門票就能開啟作品。湖畔施工區放的是還沒上線的作品，所以沒有網址、不能點；上線後會搬進主園區。</p>
+ <div class="tickets" id="list"></div>
 </section>
-
+</main>
 <footer>流失預測的連結會開到 GitHub 原始碼；放在 Render 免費方案的網站閒置後第一次開啟要等約一分鐘。</footer>
-
+<noscript><p style="text-align:center">3D 樂園需要開啟 JavaScript。</p></noscript>
 <script src="works.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
-<script>
-{
-const NS="http://www.w3.org/2000/svg",INK="#1f1b18",T="#2b8a8a",S="#e9b874",B="#b8323a",K="#ec9a96",W="#fffaf0",D="#3b2a2a";
-const svg=document.getElementById("park");
-const rc=window.rough?rough.svg(svg):null;
-let seed=7;
-const el=(tag,a={},kids=[])=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);kids.forEach(c=>c&&e.appendChild(c));return e};
-const ro=(o={})=>Object.assign({stroke:INK,strokeWidth:1.7,roughness:1.25,bowing:1.1,seed:seed++},o);
-
-/* one op -> offset colour fill + hand-drawn ink line */
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function shape(op,g){
- if(op[0]=="g"){const[,cls,ops,attrs]=op;const sg=el("g",Object.assign({class:cls},attrs||{}));draw(ops,sg);g.appendChild(sg);return}
- const [t,...a]=op,fill=a.at(-1),hasFill=typeof fill=="string"&&fill.startsWith("#");
- let plain,ink;
- if(t=="r"){const[x,y,w,h]=a;plain=el("rect",{x,y,width:w,height:h});ink=rc&&rc.rectangle(x,y,w,h,ro())}
- if(t=="c"){const[cx,cy,d]=a;plain=el("circle",{cx,cy,r:d/2});ink=rc&&rc.circle(cx,cy,d,ro())}
- if(t=="e"){const[cx,cy,w,h]=a;plain=el("ellipse",{cx,cy,rx:w/2,ry:h/2});ink=rc&&rc.ellipse(cx,cy,w,h,ro())}
- if(t=="p"){const[pts]=a;plain=el("polygon",{points:pts.map(p=>p.join(",")).join(" ")});ink=rc&&rc.polygon(pts,ro())}
- if(t=="d"){const[d]=a;plain=el("path",{d});ink=rc&&rc.path(d,ro())}
- if(t=="l"){const[x1,y1,x2,y2,w]=a;plain=el("line",{x1,y1,x2,y2});ink=rc&&rc.line(x1,y1,x2,y2,ro({strokeWidth:w||1.7}))}
- if(t=="tx"){const[x,y,s,size,color,weight]=a;const n=el("text",{x,y,"text-anchor":"middle",fill:color||INK,style:`font:${weight||700} ${size}px 'LXGW WenKai TC','Noto Sans TC',sans-serif`});n.textContent=s;g.appendChild(n);return}
- if(hasFill){const f=plain.cloneNode();f.setAttribute("fill",fill);f.setAttribute("transform","translate(4 3)");f.setAttribute("class","f");g.appendChild(f)}
- if(ink)g.appendChild(ink);else{plain.setAttribute("fill","none");plain.setAttribute("stroke",INK);plain.setAttribute("stroke-width","1.8");g.appendChild(plain)}
-}
-const draw=(ops,g)=>ops.forEach(o=>shape(o,g));
-const horse=(x,y)=>`M${x} ${y} q4 -16 20 -14 l10 -10 q8 -2 8 8 l-4 8 q8 4 6 12 h-6 l-2 -6 h-22 l-2 8 h-6Z`;
-const ring=(cx,cy,r,n,o=0)=>Array.from({length:n},(_,i)=>{const a=o+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
-
-/* ---------- rides（作品名稱、網址、說明在 works.js） ---------- */
-const PARK=window.PARK,WK=Object.fromEntries(PARK.WORKS.map(w=>[w.id,w]));
-const R=[
-{...WK.ferris,s:[212,462,-2],
- ops:()=>{const w=[["c",215,230,250,null],["c",215,230,212,null]];
-  ring(215,230,125,8).forEach(p=>w.push(["l",215,230,p[0],p[1],1.2]));
-  ring(215,230,125,8,.2).forEach((p,i)=>w.push(["c",p[0],p[1],30,[T,S,K,B][i%4]]));
-  return[["p",[[205,232],[225,232],[300,410],[280,410]],S],["p",[[205,232],[225,232],[150,410],[130,410]],S],
-  ["g","spin",w,{style:"transform-origin:215px 230px"}],["r",192,213,46,34,W],["c",215,230,20,T],["r",110,404,210,16,B]]}},
-{...WK.castle,s:[563,408,1.5],
- ops:()=>{const o=[["l",560,58,560,26,2],["g","wave",[["p",[[560,26],[588,34],[560,42]],S]]]];
-  [480,510,540,570,600,624].forEach(x=>o.push(["r",x,214,16,18,K]));
-  o.push(["r",480,230,160,130,K],["r",440,170,46,190,W],["r",634,170,46,190,W],
-  ["p",[[432,172],[463,92],[494,172]],T],["p",[[626,172],[657,92],[688,172]],T],
-  ["r",530,140,60,100,W],["p",[[520,142],[560,56],[600,142]],B],
-  ["d","M538 360 V312 Q560 284 582 312 V360Z",D],
-  ["r",455,200,14,22,S],["r",650,200,14,22,S],["r",553,170,14,24,S],["r",455,270,14,22,S],["r",650,270,14,22,S],
-  ["d","M700 60 a20 20 0 1 0 18 30 a15 15 0 1 1 -18 -30Z",S]);return o}},
-{...WK.coaster,s:[800,392,-1.5],
- ops:()=>{const o=[];[[760,300],[830,192],[900,252],[970,142],[1040,224],[1110,122]].forEach(([x,y])=>o.push(["l",x,y,x,392,1.4]));
-  o.push(["l",690,392,1180,392,1.4]);
-  [[787,228,42,B],[857,212,38,T],[927,172,50,B],[997,178,36,T],[1067,140,48,B]].forEach(([x,y,h,c])=>{o.push(["l",x+8,y-14,x+8,y+h+14,1.4],["r",x,y,16,h,c])});
-  o.push(["d","M700 352 C740 342 760 302 790 262 S820 182 840 192 S880 262 905 252 S950 132 975 142 S1020 232 1045 222 S1090 112 1120 122 L1172 152",null]);
-  return o},
- post:g=>{const c=el("g");draw([["r",-20,-26,40,20,S],["c",-12,-3,10,D],["c",12,-3,10,D]],c);
-  if(RM)c.setAttribute("transform","translate(974 140)");
-  else c.appendChild(el("animateMotion",{dur:"8s",repeatCount:"indefinite",rotate:"auto",keyPoints:"0;1",keyTimes:"0;1",calcMode:"spline",keySplines:".45 0 .55 1",path:"M700 352 C740 342 760 302 790 262 S820 182 840 192 S880 262 905 252 S950 132 975 142 S1020 232 1045 222 S1090 112 1120 122 L1172 152"}));
-  g.appendChild(c)},
- pre:g=>g.appendChild(el("path",{d:"M700 352 C740 342 760 302 790 262 S820 182 840 192 S880 262 905 252 S950 132 975 142 S1020 232 1045 222 S1090 112 1120 122 L1172 152",fill:"none",stroke:B,"stroke-width":7,"stroke-linecap":"round",transform:"translate(4 4)"}))},
-{...WK.carousel,s:[340,708,1.5],
- ops:()=>{let v="M220 562";for(let i=0;i<8;i++)v+=" q15 18 30 0";v+=" L340 572Z";
-  return[["e",340,642,250,44,S],["r",326,552,28,86,W],
-  ["l",262,560,262,640],["l",300,562,300,650],["l",380,562,380,650],["l",418,560,418,640],
-  ["g","bob",[["d",horse(244,606),W]]],["g","bob",[["d",horse(316,620),K]],{style:"animation-delay:-.8s"}],["g","bob",[["d",horse(392,604),T]],{style:"animation-delay:-1.6s"}],
-  ["p",[[220,562],[340,478],[460,562]],B],["p",[[340,478],[282,562],[310,562]],W],["p",[[340,478],[326,562],[354,562]],W],["p",[[340,478],[370,562],[398,562]],W],
-  ["d",v,S],["c",340,474,16,S]]}},
-{...WK.board,s:[825,672,-2],
- ops:()=>[["r",872,446,18,36,K],["r",730,500,180,112,S],["p",[[714,504],[820,438],[926,504]],B],
-  ["r",748,518,144,78,W],["d","M762 584 L792 540 L822 584Z",null],["e",792,582,80,20,null],["tx",858,566,"a²+b²",20,T,700],["l",748,604,892,604,2.4]],
- pre:g=>g.appendChild(el("path",{d:"M762 584 L792 540 L822 584Z",fill:"none",stroke:T,"stroke-width":3,transform:"translate(3 2)"}))},
-{...WK.tent,s:[118,712,2],
- post:g=>g.appendChild(el("circle",{class:"halo",cx:112,cy:632,r:22,fill:T,opacity:".12"})),
- ops:()=>[["l",110,522,110,492,2],["g","wave",[["p",[[110,492],[132,500],[110,508]],T]]],
-  ["p",[[40,652],[110,520],[180,652]],W],["p",[[110,520],[62,652],[86,652]],B],["p",[[110,520],[98,652],[122,652]],B],["p",[[110,520],[134,652],[158,652]],B],
-  ["p",[[90,652],[110,604],[130,652]],D],["c",110,630,26,T],["r",100,640,20,8,S]]},
-{...WK.train,s:[650,770,-1],
- ops:()=>{const o=[["l",780,796,1190,796,1.8]];for(let x=790;x<1190;x+=34)o.push(["l",x,790,x+8,802,1.2]);
-  [0,-.87,-1.73].forEach(dl=>o.push(["g","puff",[["c",1063,684,24,W]],{style:`animation-delay:${dl}s`}]));
-  o.push(["g","chug",[["r",1054,698,18,28,D],
-  ["r",800,738,110,46,S],["tx",855,768,"ABC",21,INK,700],["r",920,738,110,46,T],["tx",975,768,"TOEIC",21,W,700],
-  ["r",1040,726,110,58,B],["r",1090,694,58,36,B],["r",1098,702,40,18,W]]]);
-  [825,885,945,1005,1068,1124].forEach(x=>o.push(["c",x,786,22,D]));return o}},
-{...WK.island,s:[600,1192,1.5],
- // 湖中間的小島：沙灘、草丘、椰子樹、寶箱、小旗子
- ops:()=>[["e",600,1092,176,50,S],["e",600,1080,128,34,"#6fb36a"],
-  ["d","M576 1080 Q566 1046 580 1010",null],["d","M582 1080 Q574 1046 588 1012",null],["l",576,1080,582,1080,2],
-  ["g","wob",[["d","M584 1010 q-34 -14 -52 10 q24 -6 52 -10Z","#6fb36a"],["d","M584 1010 q30 -20 54 2 q-26 -6 -54 -2Z","#6fb36a"],
-   ["d","M584 1010 q-10 -30 -38 -34 q22 12 38 34Z","#6fb36a"],["d","M584 1010 q18 -28 44 -26 q-26 8 -44 26Z","#6fb36a"],
-   ["c",578,1016,10,D],["c",590,1018,10,D]]],
-  ["r",606,1054,40,24,D],["d","M606 1054 v-6 q20 -14 40 0 v6Z",B],["r",622,1058,8,10,S],
-  ["c",654,1074,9,S],["c",664,1078,8,S],["c",598,1080,8,S],
-  ["l",668,1072,668,1022,2],["g","wave",[["p",[[668,1022],[694,1030],[668,1038]],B]]]]},
-];
-
-/* ---------- 湖畔施工區：只放還沒上線的作品（資料在 works.js 的 MORE） ---------- */
-const MORE=PARK.MORE;
-const SLOTS=[ // g: 地面中心，s: 路牌位置
- {g:[150,1000],s:[150,1062]},{g:[1050,1000],s:[1050,1062]},
- {g:[380,1090],s:[380,1150]},{g:[820,1090],s:[820,1150]},
- {g:[150,1260],s:[150,1322]},{g:[1050,1260],s:[1050,1322]}];
-const TYPES={
- booth:(x,y,c)=>{let v=`M${x-72} ${y-120}`;for(let i=0;i<6;i++)v+=" q12 16 24 0";
-  return[["e",x,y,190,34,S],["l",x-56,y-60,x-56,y-122],["l",x+56,y-60,x+56,y-122],["r",x-62,y-62,124,58,W],
-  ["c",x-34,y-70,16,B],["c",x-12,y-70,16,T],["c",x+12,y-70,16,S],["c",x+34,y-70,16,K],
-  ["p",[[x-72,y-120],[x+72,y-120],[x+62,y-150],[x-62,y-150]],c],["p",[[x-24,y-120],[x,y-120],[x-4,y-150],[x-22,y-150]],W],["p",[[x+24,y-120],[x+48,y-120],[x+42,y-150],[x+20,y-150]],W],["d",v+` L${x+72} ${y-120}Z`,c]]},
- balloon:(x,y,c)=>[["e",x,y,120,24,null],["g","bob",[["l",x-14,y-44,x-40,y-108],["l",x+14,y-44,x+40,y-108],["r",x-16,y-46,32,26,S],
-  ["e",x,y-150,120,130,c],["d",`M${x} ${y-215} Q${x-30} ${y-150} ${x} ${y-86}`,null],["d",`M${x} ${y-215} Q${x+30} ${y-150} ${x} ${y-86}`,null]]]],
- teacup:(x,y)=>{const o=[["l",x-60,y-130,x-60,y-88],["l",x+60,y-130,x+60,y-88],["r",x-70,y-132,140,22,S]];
-  for(let d=-60;d<62;d+=22)o.push(["l",x+d,y-130,x+d+11,y-112,3]);
-  o.push(["e",x,y,190,36,W],
-  ["g","wob",[["d",`M${x-70} ${y-54} h52 q0 42 -26 42 q-26 0 -26 -42Z`,K],["e",x-44,y-54,52,11,null],["c",x-44,y-66,24,B],["l",x-44,y-78,x-36,y-87]]],
-  ["g","wob",[["d",`M${x+16} ${y-48} h52 q0 40 -26 40 q-26 0 -26 -40Z`,T],["e",x+42,y-48,52,11,null],["c",x+42,y-60,22,S]],{style:"animation-delay:-.75s"}],
-  ["p",[[x-104,y+8],[x-93,y-24],[x-82,y+8]],B],["p",[[x+82,y+8],[x+93,y-24],[x+104,y+8]],B]);return o},
- tower:(x,y,c)=>[["e",x,y,140,30,S],["r",x-12,y-176,24,174,W],["l",x-12,y-120,x+12,y-100,1.2],["l",x-12,y-70,x+12,y-50,1.2],
-  ["g","drop",[["r",x-38,y-160,76,22,c],["c",x-24,y-166,12,K],["c",x,y-166,12,T],["c",x+24,y-166,12,S]]],["p",[[x-26,y-176],[x,y-206],[x+26,y-176]],c]]
-};
-const emptyLot=(x,y)=>{const o=[["e",x,y,180,40,null]];for(const dx of[-70,-24,24,70])o.push(["l",x+dx,y-4,x+dx,y-30,2]);
- o.push(["d",`M${x-70} ${y-26} Q${x-47} ${y-18} ${x-24} ${y-26} Q${x} ${y-18} ${x+24} ${y-26} Q${x+47} ${y-18} ${x+70} ${y-26}`,null],["p",[[x-8,y+6],[x,y-18],[x+8,y+6]],B]);return o};
-MORE.slice(0,SLOTS.length).forEach((m,k)=>{const{g:[x,y],s:[sx,sy]}=SLOTS[k];R.push(Object.assign({},m,{s:[sx,sy,k%2?1.5:-1.5],ops:()=>(TYPES[m.type]||TYPES.booth)(x,y,m.c||S)}))});
-
-/* ---------- background: path, pond, trees, compass, frame ---------- */
-const bg=document.getElementById("bg");
-function road(d,n=90){
- const pe=el("path",{d,fill:"none",stroke:S,"stroke-width":46,"stroke-linecap":"round",opacity:".55",transform:"translate(4 3)"});bg.appendChild(pe);
- const len=pe.getTotalLength(),Lp=[],Rp=[];for(let i=0;i<=n;i++){const s=len*i/n,p=pe.getPointAtLength(s),q=pe.getPointAtLength(Math.min(len,s+1)),dx=q.x-p.x,dy=q.y-p.y,m=Math.hypot(dx,dy)||1;Lp.push([p.x-4-dy/m*23,p.y-3+dx/m*23]);Rp.push([p.x-4+dy/m*23,p.y-3-dx/m*23])}
- for(const side of[Lp,Rp]){if(rc)bg.appendChild(rc.curve(side,ro({strokeWidth:1.5})));else bg.appendChild(el("polyline",{points:side.map(p=>p.join(",")).join(" "),fill:"none",stroke:INK,"stroke-width":1.6}))}
- for(let i=6;i<n;i+=9){const p=pe.getPointAtLength(len*i/n);bg.appendChild(el("circle",{cx:p.x-4,cy:p.y-3,r:1.8,fill:INK,opacity:".45"}))}}
-road("M600 830 C600 740 420 730 380 680 C330 620 520 560 600 505 C700 445 860 505 900 455 C940 405 760 380 640 395");
-// lake district: connector + ring road around the lake
-road("M600 820 C600 860 602 890 600 918",8);
-road("M270 1085 A330 165 0 1 1 930 1085 A330 165 0 1 1 270 1085",140);
-draw([["e",600,1085,300,130,T]],bg);
-[[478,1076,26],[738,1094,20],[712,1052,16]].forEach(([x,y,d])=>draw([["e",x,y,d,d*.55,"#6fb36a"]],bg));
-[0,-1.5].forEach(dl=>bg.appendChild(el("ellipse",{class:"rip",cx:600,cy:1088,rx:90,ry:30,fill:"none",stroke:W,"stroke-width":2,style:`animation-delay:${dl}s`})));
-// 小船在島的前面划（島在湖中間）
-{const b=el("g",{class:"row"});draw([["d","M572 1130 q28 18 56 0 l-8 -10 h-40Z",B],["l",584,1120,560,1138,1.6],["l",616,1120,640,1138,1.6]],b);bg.appendChild(b)}
-// district sign
-{const g=el("g",{transform:"rotate(-2 760 900)"});draw([["l",700,920,700,950,3],["l",820,920,820,950,3],["r",672,872,176,52,S],["tx",760,898,"湖畔施工區",24,INK,700],["tx",760,916,"還沒上線的作品",14,INK,700]],g);bg.appendChild(g)}
-draw([["e",600,492,130,42,T],["g","jet",[["l",600,488,600,446,1.6],["l",600,488,582,456,1.4],["l",600,488,618,456,1.4]]]],bg);
-[0,-1.5].forEach(dl=>bg.appendChild(el("ellipse",{class:"rip",cx:598,cy:494,rx:52,ry:15,fill:"none",stroke:W,"stroke-width":2,style:`animation-delay:${dl}s`})));
-const tree=(x,y,r)=>{shape(["l",x,y+r*.6,x,y+r*1.6,2],bg);if(rc)bg.appendChild(rc.circle(x,y,r*2,ro({fill:T,fillStyle:"hachure",hachureGap:5,fillWeight:1.4,hachureAngle:-40})));else shape(["c",x,y,r*2,T],bg)};
-[[44,470,22],[430,452,20],[1166,418,22],[1000,560,22],[1080,610,18],[1150,540,20],[950,700,20],[36,770,18],[700,612,16],[492,232,14],[1160,250,16],[300,890,18],[920,1180,16],[470,1250,18],[740,1255,16],[600,1320,14],[60,1150,16],[1150,1150,16]].forEach(([x,y,r])=>r&&tree(x,y,r));
-// compass
-draw([["c",70,96,72,null],["p",[[70,58],[78,96],[70,134],[62,96]],null]],bg);
-bg.appendChild(el("polygon",{points:"70,58 78,96 62,96",fill:B,transform:"translate(3 2)"}));
-shape(["tx",70,52,"北",17,INK,700],bg);
-// little stars & birds
-[[380,60],[760,40],[1000,70],[300,40]].forEach(([x,y],i)=>bg.appendChild(el("path",{class:"tw",style:`animation-delay:${-i*.6}s`,d:`M${x} ${y-7} L${x+2} ${y-2} L${x+7} ${y} L${x+2} ${y+2} L${x} ${y+7} L${x-2} ${y+2} L${x-7} ${y} L${x-2} ${y-2}Z`,fill:S,stroke:INK,"stroke-width":1})));
-{const fl=el("g",{class:"fly"});[[820,70],[850,55],[790,52]].forEach(([x,y],i)=>fl.appendChild(el("path",{class:"flap",style:`animation-delay:${-i*.17}s`,d:`M${x-10} ${y} q5 -7 10 0 q5 -7 10 0`,fill:"none",stroke:INK,"stroke-width":1.6})));bg.appendChild(fl)}
-if(rc)bg.appendChild(rc.rectangle(12,12,1176,1346,ro({strokeWidth:2.2,roughness:1.6})));
-
-/* ---------- rides & signs ---------- */
-const scene=document.getElementById("scene"),signs=document.getElementById("signs");
-R.forEach((o,i)=>{
- const lift=el("g",{class:"lift"});if(o.pre)o.pre(lift);draw(o.ops(),lift);if(o.post)o.post(lift);
- const host=o.u?el("a",{class:"ride","data-i":i,href:o.u,target:"_blank",rel:"noopener","aria-label":`${o.n} ${o.tr}，${o.t}`}):el("g",{class:"ride","data-i":i,tabindex:0,role:"img","aria-label":`${o.n} ${o.tr}，${o.t}，尚無網址`});
- host.style.setProperty("--dl",(.3+i*.18)+"s");host.appendChild(lift);scene.appendChild(host);
- const[x,y,rot]=o.s,pl=el("g",{class:"pl"}),sg=el("g",{transform:`rotate(${rot} ${x} ${y})`});
- draw([["l",x,y+26,x,y+52,3],["r",x-104,y-30,208,60,W],["tx",x,y+1,o.n,24,INK,700],["tx",x,y+22,o.r,16,/^#(f3e6c8|d6cfc4|fffaf0|e9b874)$/i.test(o.c)?"#7a5a2a":o.c,700]],sg);
- pl.appendChild(sg);
- const sh=o.u?el("a",{class:"sign","data-i":i,href:o.u,target:"_blank",rel:"noopener",tabindex:-1,"aria-hidden":"true"}):el("g",{class:"sign","data-i":i,"aria-hidden":"true"});
- sh.style.setProperty("--dl",(1.2+i*.12)+"s");sh.appendChild(pl);signs.appendChild(sh);
-});
-// empty lots for future works
-SLOTS.slice(MORE.length).forEach(({g:[x,y],s:[sx,sy]},k)=>{
- const lot=el("g",{"aria-hidden":"true"});lot.style.setProperty("--dl",(1.6+k*.1)+"s");draw(emptyLot(x,y),lot);
- const sg=el("g",{transform:`rotate(${k%2?1.5:-1.5} ${sx} ${sy})`});draw([["l",sx,sy+24,sx,sy+46,3],["r",sx-80,sy-26,160,52,"#f3ead6"],["tx",sx,sy+1,"即將開幕",22,INK,700],["tx",sx,sy+20,"預留空地",14,"#7a5a2a",700]],sg);
- lot.appendChild(sg);scene.appendChild(lot);
-});
-if(!RM){svg.querySelectorAll("#bg path,#scene path,#signs path").forEach(p=>p.setAttribute("pathLength","1"));svg.classList.add("intro")}
-const pair=i=>document.querySelectorAll(`#park [data-i="${i}"]`);
-for(const n of document.querySelectorAll("#park [data-i]")){
- const on=v=>()=>pair(n.dataset.i).forEach(m=>m.classList.toggle("on",v));
- n.addEventListener("pointerenter",on(true));n.addEventListener("pointerleave",on(false));n.addEventListener("focus",on(true));n.addEventListener("blur",on(false));
-}
-
-/* ---------- tickets ---------- */
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const FIRST=PARK.FIRST;
-const L=FIRST.map(id=>R.find(x=>x.id==id)).filter(Boolean).concat(R.filter(x=>!FIRST.includes(x.id)));
-document.getElementById("list").innerHTML=L.map(x=>{
- const inner=`<div class="stub"><b>${esc(x.tr)}</b></div><div class="tb"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="tag">${esc(x.t)}</span></div>`;
- return x.u?`<a class="tk" style="--c:${x.c}" href="${esc(x.u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="tk" style="--c:${x.c}">${inner}</div>`;
-}).join("");
-addEventListener("claude:export",ev=>ev.detail.setRows("#list",L.map(x=>({"作品":x.n,"設施":x.tr,"說明":x.d,"狀態":x.t,"連結":x.u}))));
-// phone: start the scrollable map centred
-{const m=document.querySelector(".map"),b=document.getElementById("zoomBtn"),tip=document.getElementById("mtip");
- b.addEventListener("click",()=>{const on=m.classList.toggle("zoom");b.setAttribute("aria-pressed",on);
-  b.textContent=on?"縮回整張":"放大地圖";tip.textContent=on?"← 左右滑動看地圖 →":"字太小可以放大地圖，或直接點下方門票";
-  if(on)m.scrollLeft=(m.scrollWidth-m.clientWidth)/2;});}
-}
-</script>
+<script src="park3d.js"></script>
 </body>
 </html>
