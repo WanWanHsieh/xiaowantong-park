@@ -18,6 +18,9 @@ header{padding:26px max(5vw,16px) 0;max-width:1300px;margin:0 auto}
 h1{margin:0;font:900 clamp(40px,7vw,68px)/1.1 "Chiron GoRound TC","Noto Sans TC",sans-serif;color:var(--red);letter-spacing:.06em;
  text-shadow:4px 4px 0 var(--teal)}
 header p{margin:6px 0 0;font:400 19px "LXGW WenKai TC","Noto Sans TC",sans-serif;color:var(--soft)}
+.to3d{display:inline-block;margin-left:10px;padding:1px 14px;color:var(--ink);background:var(--sand);text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:18px 6px 16px 5px/6px 16px 5px 18px;box-shadow:3px 3px 0 var(--ink)}
+.to3d:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.to3d:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .brush{display:block;width:100%;height:16px;margin:10px 0 0}
 .map{padding:8px max(2vw,8px) 0;max-width:1300px;margin:0 auto}
 .map svg{display:block;width:100%;height:auto}
@@ -94,7 +97,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 <body>
 <header>
 <h1>小丸童樂園</h1>
-<p>點設施或路牌，就會開啟那個作品</p>
+<p>點設施或路牌，就會開啟那個作品 <a class="to3d" href="3d.html">進入 3D 樂園</a></p>
 <svg class="brush" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 C120 5 300 6 520 5 C700 4 860 3 1000 2 L1000 11 C860 13 700 12 520 13 C300 14 120 12 0 11Z" fill="#1f1b18"/><path d="M40 8 L70 7 M300 6 L330 6 M760 5 L790 5" stroke="#fbf4e4" stroke-width="1.5"/></svg>
 </header>
 
@@ -123,6 +126,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 
 <footer>流失預測的連結會開到 GitHub 原始碼；放在 Render 免費方案的網站閒置後第一次開啟要等約一分鐘。</footer>
 
+<script src="works.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
 {
@@ -153,15 +157,16 @@ const draw=(ops,g)=>ops.forEach(o=>shape(o,g));
 const horse=(x,y)=>`M${x} ${y} q4 -16 20 -14 l10 -10 q8 -2 8 8 l-4 8 q8 4 6 12 h-6 l-2 -6 h-22 l-2 8 h-6Z`;
 const ring=(cx,cy,r,n,o=0)=>Array.from({length:n},(_,i)=>{const a=o+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
 
-/* ---------- rides ---------- */
+/* ---------- rides（作品名稱、網址、說明在 works.js） ---------- */
+const PARK=window.PARK,WK=Object.fromEntries(PARK.WORKS.map(w=>[w.id,w]));
 const R=[
-{n:"English Lens",r:"拍照朗讀摩天輪",tr:"摩天輪",u:"https://english-lens.onrender.com",t:"線上網站",c:T,d:"拍一頁英文，用自己訓練的 CRNN 模型辨識後整篇朗讀，點單字查音標與中文。",s:[212,462,-2],
+{...WK.ferris,s:[212,462,-2],
  ops:()=>{const w=[["c",215,230,250,null],["c",215,230,212,null]];
   ring(215,230,125,8).forEach(p=>w.push(["l",215,230,p[0],p[1],1.2]));
   ring(215,230,125,8,.2).forEach((p,i)=>w.push(["c",p[0],p[1],30,[T,S,K,B][i%4]]));
   return[["p",[[205,232],[225,232],[300,410],[280,410]],S],["p",[[205,232],[225,232],[150,410],[130,410]],S],
   ["g","spin",w,{style:"transform-origin:215px 230px"}],["r",192,213,46,34,W],["c",215,230,20,T],["r",110,404,210,16,B]]}},
-{n:"Bedtime Stories",r:"睡前童書城堡",tr:"童書城堡",u:"https://bedtime-stories-6qhd.onrender.com",t:"線上網站",c:K,d:"給孩子的睡前英文繪本朗讀網站，收錄 180 篇故事、每天解鎖新篇，點單字看意思、玩小遊戲。",s:[563,408,1.5],
+{...WK.castle,s:[563,408,1.5],
  ops:()=>{const o=[["l",560,58,560,26,2],["g","wave",[["p",[[560,26],[588,34],[560,42]],S]]]];
   [480,510,540,570,600,624].forEach(x=>o.push(["r",x,214,16,18,K]));
   o.push(["r",480,230,160,130,K],["r",440,170,46,190,W],["r",634,170,46,190,W],
@@ -170,7 +175,7 @@ const R=[
   ["d","M538 360 V312 Q560 284 582 312 V360Z",D],
   ["r",455,200,14,22,S],["r",650,200,14,22,S],["r",553,170,14,24,S],["r",455,270,14,22,S],["r",650,270,14,22,S],
   ["d","M700 60 a20 20 0 1 0 18 30 a15 15 0 1 1 -18 -30Z",S]);return o}},
-{n:"K線研究室",r:"K 線雲霄飛車",tr:"雲霄飛車",u:"https://kline-lab.onrender.com",t:"線上網站",c:B,d:"台股／美股即時報價、K 線與技術指標、籌碼、財報、新聞集中在一頁。",s:[800,392,-1.5],
+{...WK.coaster,s:[800,392,-1.5],
  ops:()=>{const o=[];[[760,300],[830,192],[900,252],[970,142],[1040,224],[1110,122]].forEach(([x,y])=>o.push(["l",x,y,x,392,1.4]));
   o.push(["l",690,392,1180,392,1.4]);
   [[787,228,42,B],[857,212,38,T],[927,172,50,B],[997,178,36,T],[1067,140,48,B]].forEach(([x,y,h,c])=>{o.push(["l",x+8,y-14,x+8,y+h+14,1.4],["r",x,y,16,h,c])});
@@ -181,30 +186,30 @@ const R=[
   else c.appendChild(el("animateMotion",{dur:"8s",repeatCount:"indefinite",rotate:"auto",keyPoints:"0;1",keyTimes:"0;1",calcMode:"spline",keySplines:".45 0 .55 1",path:"M700 352 C740 342 760 302 790 262 S820 182 840 192 S880 262 905 252 S950 132 975 142 S1020 232 1045 222 S1090 112 1120 122 L1172 152"}));
   g.appendChild(c)},
  pre:g=>g.appendChild(el("path",{d:"M700 352 C740 342 760 302 790 262 S820 182 840 192 S880 262 905 252 S950 132 975 142 S1020 232 1045 222 S1090 112 1120 122 L1172 152",fill:"none",stroke:B,"stroke-width":7,"stroke-linecap":"round",transform:"translate(4 4)"}))},
-{n:"丸藝手作坊",r:"手作旋轉木馬",tr:"旋轉木馬",u:"https://wan-design-storefront-sable.vercel.app",t:"線上網站",c:S,d:"手作商品購物網站，前台購物＋後台管理，已上線接單。",s:[340,708,1.5],
+{...WK.carousel,s:[340,708,1.5],
  ops:()=>{let v="M220 562";for(let i=0;i<8;i++)v+=" q15 18 30 0";v+=" L340 572Z";
   return[["e",340,642,250,44,S],["r",326,552,28,86,W],
   ["l",262,560,262,640],["l",300,562,300,650],["l",380,562,380,650],["l",418,560,418,640],
   ["g","bob",[["d",horse(244,606),W]]],["g","bob",[["d",horse(316,620),K]],{style:"animation-delay:-.8s"}],["g","bob",[["d",horse(392,604),T]],{style:"animation-delay:-1.6s"}],
   ["p",[[220,562],[340,478],[460,562]],B],["p",[[340,478],[282,562],[310,562]],W],["p",[[340,478],[326,562],[354,562]],W],["p",[[340,478],[370,562],[398,562]],W],
   ["d",v,S],["c",340,474,16,S]]}},
-{n:"白板小老師",r:"AI 白板教室",tr:"白板教室",u:"https://whiteboard-tutor.onrender.com",t:"線上網站",c:"#f3e6c8",d:"選一題數學或英文示範題，AI 老師在白板上一步步寫字、畫圖並旁白講解（線上為示範版）。",s:[825,672,-2],
+{...WK.board,s:[825,672,-2],
  ops:()=>[["r",872,446,18,36,K],["r",730,500,180,112,S],["p",[[714,504],[820,438],[926,504]],B],
   ["r",748,518,144,78,W],["d","M762 584 L792 540 L822 584Z",null],["e",792,582,80,20,null],["tx",858,566,"a²+b²",20,T,700],["l",748,604,892,604,2.4]],
  pre:g=>g.appendChild(el("path",{d:"M762 584 L792 540 L822 584Z",fill:"none",stroke:T,"stroke-width":3,transform:"translate(3 2)"}))},
-{n:"Telco 流失預測",r:"顧客預言帳篷",tr:"預言帳篷",u:"https://github.com/WanWanHsieh/telco-churn-predictor",t:"GitHub 原始碼",c:"#8cc7c7",d:"輸入電信顧客資料，預測流失機率與風險等級，列出影響最大的 5 個因素。",s:[118,712,2],
+{...WK.tent,s:[118,712,2],
  post:g=>g.appendChild(el("circle",{class:"halo",cx:112,cy:632,r:22,fill:T,opacity:".12"})),
  ops:()=>[["l",110,522,110,492,2],["g","wave",[["p",[[110,492],[132,500],[110,508]],T]]],
   ["p",[[40,652],[110,520],[180,652]],W],["p",[[110,520],[62,652],[86,652]],B],["p",[[110,520],[98,652],[122,652]],B],["p",[[110,520],[134,652],[158,652]],B],
   ["p",[[90,652],[110,604],[130,652]],D],["c",110,630,26,T],["r",100,640,20,8,S]]},
-{n:"多益單字通",r:"單字小火車",tr:"單字小火車",u:"https://wanwanhsieh.github.io/toeic-vocab/",t:"線上網站",c:"#9fc9d9",d:"多益單字、模擬測驗、閱讀、文法、口說練習，可加到手機主畫面。",s:[650,770,-1],
+{...WK.train,s:[650,770,-1],
  ops:()=>{const o=[["l",780,796,1190,796,1.8]];for(let x=790;x<1190;x+=34)o.push(["l",x,790,x+8,802,1.2]);
   [0,-.87,-1.73].forEach(dl=>o.push(["g","puff",[["c",1063,684,24,W]],{style:`animation-delay:${dl}s`}]));
   o.push(["g","chug",[["r",1054,698,18,28,D],
   ["r",800,738,110,46,S],["tx",855,768,"ABC",21,INK,700],["r",920,738,110,46,T],["tx",975,768,"TOEIC",21,W,700],
   ["r",1040,726,110,58,B],["r",1090,694,58,36,B],["r",1098,702,40,18,W]]]);
   [825,885,945,1005,1068,1124].forEach(x=>o.push(["c",x,786,22,D]));return o}},
-{n:"單字冒險島",r:"湖心寶藏島",tr:"寶藏島",u:"https://wanwanhsieh.github.io/kids-word-quest/",t:"線上網站",c:"#4f9a4a",d:"課本英文單字闖關遊戲，學習卡、聽音選圖、拼字挑戰，答錯的字會進複習島，可加到手機主畫面。",s:[600,1192,1.5],
+{...WK.island,s:[600,1192,1.5],
  // 湖中間的小島：沙灘、草丘、椰子樹、寶箱、小旗子
  ops:()=>[["e",600,1092,176,50,S],["e",600,1080,128,34,"#6fb36a"],
   ["d","M576 1080 Q566 1046 580 1010",null],["d","M582 1080 Q574 1046 588 1012",null],["l",576,1080,582,1080,2],
@@ -216,15 +221,8 @@ const R=[
   ["l",668,1072,668,1022,2],["g","wave",[["p",[[668,1022],[694,1030],[668,1038]],B]]]]},
 ];
 
-/* ---------- 湖畔施工區：只放還沒上線的作品 ----------
-   作品上線後，從 MORE 移出、在上方主園區另畫設施（R 陣列）。
-   在 MORE 加一筆就會依序蓋到下一塊空地，門票清單也會自動多一張。
-   type 可選 booth（攤位）、balloon（熱氣球）、tower（自由落體塔）、teacup（咖啡杯，會加施工圍欄）。
-   u 留空字串代表還沒有網址（施工中，不能點）。
-   例：{n:"作品名稱",r:"路牌副標",tr:"門票直排字",u:"https://網址",t:"線上網站",c:"#e9b874",d:"一句話說明",type:"booth"} */
-const MORE=[
- {n:"python-learning",r:"商品 API 練習攤",tr:"練習攤位",u:"",t:"本機練習",c:"#e9b874",d:"用 FastAPI＋SQLAlchemy＋Alembic 寫的商品新增、查詢、修改、刪除 API 練習，在本機執行，沒有畫面也沒有線上網址。",type:"booth"}
-];
+/* ---------- 湖畔施工區：只放還沒上線的作品（資料在 works.js 的 MORE） ---------- */
+const MORE=PARK.MORE;
 const SLOTS=[ // g: 地面中心，s: 路牌位置
  {g:[150,1000],s:[150,1062]},{g:[1050,1000],s:[1050,1062]},
  {g:[380,1090],s:[380,1150]},{g:[820,1090],s:[820,1150]},
@@ -307,8 +305,8 @@ for(const n of document.querySelectorAll("#park [data-i]")){
 
 /* ---------- tickets ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const FIRST=["丸藝手作坊","K線研究室","白板小老師","Bedtime Stories","多益單字通","English Lens","Telco 流失預測"];
-const L=FIRST.map(n=>R.find(x=>x.n==n)).concat(R.filter(x=>!FIRST.includes(x.n)));
+const FIRST=PARK.FIRST;
+const L=FIRST.map(id=>R.find(x=>x.id==id)).filter(Boolean).concat(R.filter(x=>!FIRST.includes(x.id)));
 document.getElementById("list").innerHTML=L.map(x=>{
  const inner=`<div class="stub"><b>${esc(x.tr)}</b></div><div class="tb"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="tag">${esc(x.t)}</span></div>`;
  return x.u?`<a class="tk" style="--c:${x.c}" href="${esc(x.u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="tk" style="--c:${x.c}">${inner}</div>`;
