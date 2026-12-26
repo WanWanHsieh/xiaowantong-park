@@ -1,0 +1,24 @@
+/* 小丸童樂園的作品資料：手繪地圖（index.html）和 3D 樂園（3d.html）共用這一份。
+   n 作品名稱、r 路牌副標、tr 門票直排字、u 網址（空字串＝還沒有網址，不能點）、t 狀態標籤、c 顏色、d 一句話說明 */
+window.PARK={
+/* 主園區：已上線的作品。id 對應兩個版本各自畫好的設施，不要改 */
+WORKS:[
+ {id:"ferris",n:"English Lens",r:"拍照朗讀摩天輪",tr:"摩天輪",u:"https://english-lens.onrender.com",t:"線上網站",c:"#2b8a8a",d:"拍一頁英文，用自己訓練的 CRNN 模型辨識後整篇朗讀，點單字查音標與中文。"},
+ {id:"castle",n:"Bedtime Stories",r:"睡前童書城堡",tr:"童書城堡",u:"https://bedtime-stories-6qhd.onrender.com",t:"線上網站",c:"#ec9a96",d:"給孩子的睡前英文繪本朗讀網站，收錄 180 篇故事、每天解鎖新篇，點單字看意思、玩小遊戲。"},
+ {id:"coaster",n:"K線研究室",r:"K 線雲霄飛車",tr:"雲霄飛車",u:"https://kline-lab.onrender.com",t:"線上網站",c:"#b8323a",d:"台股／美股即時報價、K 線與技術指標、籌碼、財報、新聞集中在一頁。"},
+ {id:"carousel",n:"丸藝手作坊",r:"手作旋轉木馬",tr:"旋轉木馬",u:"https://wan-design-storefront-sable.vercel.app",t:"線上網站",c:"#e9b874",d:"手作商品購物網站，前台購物＋後台管理，已上線接單。"},
+ {id:"board",n:"白板小老師",r:"AI 白板教室",tr:"白板教室",u:"https://whiteboard-tutor.onrender.com",t:"線上網站",c:"#f3e6c8",d:"選一題數學或英文示範題，AI 老師在白板上一步步寫字、畫圖並旁白講解（線上為示範版）。"},
+ {id:"tent",n:"Telco 流失預測",r:"顧客預言帳篷",tr:"預言帳篷",u:"https://github.com/WanWanHsieh/telco-churn-predictor",t:"GitHub 原始碼",c:"#8cc7c7",d:"輸入電信顧客資料，預測流失機率與風險等級，列出影響最大的 5 個因素。"},
+ {id:"train",n:"多益單字通",r:"單字小火車",tr:"單字小火車",u:"https://wanwanhsieh.github.io/toeic-vocab/",t:"線上網站",c:"#9fc9d9",d:"多益單字、模擬測驗、閱讀、文法、口說練習，可加到手機主畫面。"},
+ {id:"island",n:"單字冒險島",r:"湖心寶藏島",tr:"寶藏島",u:"https://wanwanhsieh.github.io/kids-word-quest/",t:"線上網站",c:"#4f9a4a",d:"課本英文單字闖關遊戲，學習卡、聽音選圖、拼字挑戰，答錯的字會進複習島，可加到手機主畫面。"},
+],
+/* 湖畔施工區：只放還沒上線的作品，最多 6 個。
+   在這裡加一筆，兩個版本都會依序蓋到下一塊空地，門票清單也會自動多一張。
+   type 可選 booth（攤位）、balloon（熱氣球）、tower（自由落體塔）、teacup（咖啡杯，會加施工圍欄）。
+   例：{n:"作品名稱",r:"路牌副標",tr:"門票直排字",u:"",t:"開發中",c:"#e9b874",d:"一句話說明",type:"booth"} */
+MORE:[
+ {n:"python-learning",r:"商品 API 練習攤",tr:"練習攤位",u:"",t:"本機練習",c:"#e9b874",d:"用 FastAPI＋SQLAlchemy＋Alembic 寫的商品新增、查詢、修改、刪除 API 練習，在本機執行，沒有畫面也沒有線上網址。",type:"booth"}
+],
+/* 門票清單的優先順序（用 id），沒列到的排在後面 */
+FIRST:["carousel","coaster","board","castle","train","ferris","tent"]
+};

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小丸童樂園 3D</title>
+<meta name="description" content="小丸童樂園的立體版：可以旋轉、縮放的手繪風遊樂園，每個設施是一個作品。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#fbf4e4;--ink:#1f1b18;--soft:#5e554c;--teal:#2b8a8a;--sand:#e9b874;--red:#b8323a;--card:#fffaf0;
+ --hand:"LXGW WenKai TC","Noto Sans TC",sans-serif;--wob:18px 6px 16px 5px/6px 16px 5px 18px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.stage{position:relative;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:460px;overflow:hidden;background:#fbf4e4;transition:background .8s}
+.stage.night{background:#1d2b42}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view.grab{cursor:grabbing}#view.hit{cursor:pointer}
+.head{position:absolute;left:max(3vw,16px);top:18px;pointer-events:none;transition:opacity .4s}
+.focus .head{opacity:0}
+h1{margin:0;font:900 clamp(32px,5vw,60px)/1.1 "Chiron GoRound TC","Noto Sans TC",sans-serif;color:var(--red);letter-spacing:.06em;text-shadow:.06em .06em 0 var(--teal)}
+.head p{margin:6px 0 0;font:400 clamp(15px,1.6vw,19px)/1.4 var(--hand);color:var(--soft);transition:color .8s}
+.night .head p{color:#f3e6c8}.night h1{color:#f0a09b}
+.btn{font:700 16px/1.3 var(--hand);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:var(--wob);padding:8px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#fdeccb}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,a.tk:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.night .btn:focus-visible{outline-color:#fff}
+.tools{position:absolute;right:max(3vw,16px);top:22px;display:flex;gap:12px}
+.stops{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;overflow-x:auto;padding:10px max(3vw,16px) 16px;scrollbar-width:none;justify-content:safe center}
+.stops::-webkit-scrollbar{display:none}
+.stops .btn{flex:none;box-shadow:3px 3px 0 var(--c,var(--ink))}
+.stops .btn[aria-pressed=true]{background:var(--sand)}
+.info{position:absolute;right:max(3vw,16px);top:50%;width:320px;background:var(--card);border:2.5px solid var(--ink);border-radius:225px 14px 255px 14px/14px 255px 14px 225px;box-shadow:7px 6px 0 var(--c,var(--teal));padding:22px 24px 24px;
+ transform:translate(30px,-50%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s,visibility 0s .35s}
+.info.open{transform:translate(0,-50%);opacity:1;visibility:visible;transition-delay:0s}
+.info h2{margin:0 36px 0 0;font:700 27px/1.25 var(--hand)}
+.info .ride{margin:2px 0 0;font:700 17px/1.4 var(--hand);color:var(--soft)}
+.info .desc{margin:12px 0 18px;font-size:16px;color:var(--soft)}
+.info .close{position:absolute;right:14px;top:16px;width:40px;height:40px;padding:0;font-size:20px;box-shadow:none}
+.info .go{display:inline-block;background:var(--red);color:#fff;font-size:19px;padding:9px 22px}
+.info .go:hover{background:#9d262e}
+.info .soon{display:inline-block;font:700 16px/1.4 var(--hand);padding:5px 14px;border:2px dashed var(--ink);border-radius:var(--wob)}
+[hidden]{display:none!important}
+.msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;font:700 20px/1.6 var(--hand);background:var(--paper);color:var(--ink);transition:opacity .5s,visibility 0s .5s}
+.msg.done{opacity:0;visibility:hidden}
+.msg p{margin:0;max-width:26em}
+.band{padding:18px max(5vw,16px) 48px;max-width:1300px;margin:0 auto}
+.band>h2{margin:0;font:700 clamp(28px,4vw,44px)/1.2 var(--hand)}
+.lead{color:var(--soft);margin:14px 0 30px;font-size:17px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:26px}
+.tk{display:grid;grid-template-columns:58px minmax(0,1fr);background:var(--card);color:inherit;text-decoration:none;min-height:150px;border:2.5px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:7px 6px 0 var(--c);transition:transform .2s;overflow:hidden}
+a.tk:hover,a.tk:focus-visible{transform:rotate(-1deg) translateY(-3px)}
+.stub{background:var(--c);display:flex;align-items:center;justify-content:center;border-right:2.5px dashed var(--ink)}
+.stub b{writing-mode:vertical-rl;font:700 19px var(--hand);letter-spacing:.15em}
+.tb{padding:14px 18px}
+.tb h3{margin:0;font:700 23px/1.25 var(--hand)}
+.tb p{margin:6px 0 10px;font-size:15px;color:var(--soft)}
+.tag{display:inline-block;font:700 15px var(--hand);padding:1px 12px;border:2px solid var(--ink);border-radius:var(--wob)}
+footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:center}
+@media (max-width:760px){
+ .head{top:14px}.head p{display:none}
+ .tools{top:62px;left:16px;right:auto;gap:8px}
+ .tools .btn{font-size:15px;padding:6px 11px}
+ .stops{justify-content:flex-start}
+ .info{left:14px;right:14px;top:auto;bottom:76px;width:auto;padding:16px 18px 18px;transform:translateY(30px)}
+ .info.open{transform:none}
+ .info h2{font-size:23px}.info .desc{margin:8px 0 12px;font-size:15px;line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+<section class="stage" id="stage" aria-label="3D 遊樂園">
+ <canvas id="view" role="img" aria-label="立體遊樂園，每個設施是一個作品。可以用下方的站牌按鈕選擇設施。"></canvas>
+ <div class="head"><h1>小丸童樂園</h1><p>拖曳旋轉，滾輪縮放，點設施看作品</p></div>
+ <div class="tools">
+  <button class="btn" type="button" id="night" aria-pressed="false">夜晚</button>
+  <button class="btn" type="button" id="home">看全園</button>
+  <a class="btn" href="index.html">手繪地圖</a>
+ </div>
+ <nav class="stops" id="stops" aria-label="設施站牌"></nav>
+ <aside class="info" id="info" aria-live="polite">
+  <button class="btn close" type="button" id="close" aria-label="關閉，回到全園">✕</button>
+  <h2 id="iName"></h2><p class="ride" id="iRide"></p><p class="desc" id="iDesc"></p>
+  <a class="btn go" id="iGo" target="_blank" rel="noopener">進入作品</a><span class="soon" id="iSoon"></span>
+ </aside>
+ <div class="msg" id="msg"><p id="msgText">樂園準備開門…</p><a class="btn" id="msgLink" href="index.html">看手繪地圖</a></div>
+</section>
+<section class="band">
+ <h2>園區導覽</h2>
+ <p class="lead">點門票就能開啟作品。湖畔施工區放的是還沒上線的作品，所以沒有網址、不能點；上線後會搬進主園區。</p>
+ <div class="tickets" id="list"></div>
+</section>
+</main>
+<footer>流失預測的連結會開到 GitHub 原始碼；放在 Render 免費方案的網站閒置後第一次開啟要等約一分鐘。</footer>
+<noscript><p style="text-align:center">3D 樂園需要開啟 JavaScript。</p></noscript>
+<script src="works.js"></script>
+<script src="park3d.js"></script>
+</body>
+</html>
