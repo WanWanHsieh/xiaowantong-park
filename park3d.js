@@ -1,5 +1,5 @@
 /* 小丸童樂園 3D：用 Three.js 把手繪地圖立起來。作品資料在 works.js。
-   用一般 script＋動態 import，直接雙擊 3d.html（file://）也能開。 */
+   用一般 script＋動態 import，直接雙擊 index.html（file://）也能開。 */
 (async()=>{
 const $=id=>document.getElementById(id);
 const {WORKS,MORE,FIRST}=window.PARK;
