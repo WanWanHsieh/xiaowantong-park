@@ -2,7 +2,7 @@
    用一般 script＋動態 import，直接雙擊 index.html（file://）也能開。 */
 (async()=>{
 const $=id=>document.getElementById(id);
-const {WORKS,MORE,FIRST}=window.PARK;
+const {WORKS,MORE,FIRST,ME}=window.PARK;
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 
 /* ---------- 門票清單（不靠 3D，載入失敗也看得到） ---------- */
@@ -11,11 +11,11 @@ const all=[...WORKS,...MORE],rank=w=>{const i=FIRST.indexOf(w.id);return i<0?99:
  const tk=make(w.u?"a":"div","tk");tk.style.setProperty("--c",w.c);
  if(w.u){tk.href=w.u;tk.target="_blank";tk.rel="noopener"}
  const stub=make("div","stub"),tb=make("div","tb");stub.append(make("b","",w.tr));
- tb.append(make("h3","",w.n),make("p","",w.d),make("span","tag",w.t));tk.append(stub,tb);$("list").append(tk);
+ tb.append(make("h3","",w.n),make("p","",w.d),make("span","tag",w.t));if(w.w)tb.append(make("span","wait",w.w));tk.append(stub,tb);$("list").append(tk);
 });
 
 const fail=text=>{$("msgText").textContent=text;$("msg").classList.remove("done");
- $("stops").hidden=true;$("night").hidden=true;$("home").hidden=true};
+ $("stops").hidden=true;$("night").hidden=true;$("home").hidden=true;$("office").hidden=true};
 let THREE,OrbitControls;
 try{THREE=await import("three");({OrbitControls}=await import("three/addons/controls/OrbitControls.js"))}
 catch(e){console.error(e);return fail("3D 元件載入失敗，可能是網路不通。先看手繪地圖吧！")}
@@ -351,9 +351,9 @@ const tan=()=>Math.tan(camera.fov*PI/360);
 const goal=r=>{ // 回傳 {目標點, 鏡頭位置, 畫面偏移}
  const a=W0/H0,phone=W0<=760;
  if(!r){const d=max(66/tan()/1.24,(phone?54:63)/(tan()*a));return{t:V(0,2,phone?4:3),p:(phone?V(.1,1.5,1):V(.26,.72,1)).normalize().multiplyScalar(d).add(V(0,2,3)),o:[0,phone?0:H0*.02]}}
- const t=r.follow?r.follow().clone().setY(3):r.look.clone(),usableW=phone?1:max(.5,1-370/W0),usableH=phone?.5:.82;
+ const t=r.follow?r.follow().clone().setY(3):r.look.clone(),usableW=phone?1:max(.5,1-390/W0),usableH=phone?.5:.82;
  const d=r.size/tan()/min(usableH,a*usableW)*1.05;
- return{t,p:r.dir.clone().multiplyScalar(d*(r.follow?1.5:1)).add(t),o:phone?[0,H0*.17]:[min(185,W0*.2),0]}};
+ return{t,p:r.dir.clone().multiplyScalar(d*(r.follow?1.5:1)).add(t),o:phone?[0,H0*.17]:[min(195,W0*.2),0]}};
 const setOff=()=>camera.setViewOffset(W0,H0,off[0],off[1],W0,H0);
 function fly(r,sec=1.5){tw={r,p:camera.position.clone(),t:ctl.target.clone(),o:[...off],k:0,sec:RM?0:sec};ctl.enabled=false}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h||(w==W0&&h==H0))return;W0=w;H0=h;renderer.setSize(w,h,false);camera.aspect=w/h;setOff();
@@ -362,18 +362,27 @@ let ready=false,moved=false;ctl.addEventListener("start",()=>moved=true);
 canvas.addEventListener("wheel",e=>{if(tw)e.preventDefault()},{passive:false}); // 飛行中不要捲動整頁
 
 /* ---------- 選設施 ---------- */
-let opener=null;
+let opener=null,office=false;
 const chips=new Map();
 [...rides].sort((a,b)=>rank(a.w)-rank(b.w)).forEach(r=>{const b=make("button","btn",r.w.tr);b.type="button";b.style.setProperty("--c",r.w.c);b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",`${r.w.tr}：${r.w.n}`);b.onclick=()=>pick(r,b);$("stops").append(b);chips.set(r,b)});
-function pick(r,from){
- sel=r;opener=from||null;const w=r.w;
+const fill=(id,list)=>{$(id).replaceChildren(...(list||[]).map(x=>make("li","",x)));$(id).hidden=!list?.length};
+const img=$("iImg");img.onload=()=>img.style.opacity=1;img.onerror=()=>img.hidden=true;
+function show(w){ // 作品卡和園長室共用
+ img.hidden=!w.img;img.style.opacity=0;if(w.img){img.alt=`${w.n} 的畫面`;img.src=w.img}
+ fill("iTech",w.k);fill("iPts",w.p);$("iWait").textContent=w.w||"";$("iWait").hidden=!w.w;$("iBody").scrollTop=0;
+ $("iBody").setAttribute("aria-label",w==ME?"關於園長":"作品介紹");
+ const src=w.s&&w.s!=w.u;$("iSrc").hidden=!src;if(src){$("iSrc").href=w.s;$("iSrc").textContent=w==ME?"GitHub":"原始碼"}
  $("iName").textContent=w.n;$("iRide").textContent=w.r;$("iDesc").textContent=w.d;$("info").style.setProperty("--c",w.c);
- $("iGo").hidden=!w.u;$("iSoon").hidden=!!w.u;if(w.u){$("iGo").href=w.u;$("iGo").textContent=w.t.includes("GitHub")?"看原始碼":"進入作品"}else{$("iGo").removeAttribute("href");$("iSoon").textContent=`${w.t}，還沒有網址`}
- $("info").classList.add("open");stage.classList.add("focus");chips.forEach((b,q)=>b.setAttribute("aria-pressed",q==r));
+ $("iGo").hidden=!w.u;$("iSoon").hidden=!!w.u||w==ME;if(w.u){$("iGo").href=w.u;$("iGo").textContent=w.t.includes("GitHub")?"看原始碼":"進入作品"}else{$("iGo").removeAttribute("href");$("iSoon").textContent=w.t?`${w.t}，還沒有網址`:""}
+ $("info").classList.add("open");stage.classList.add("focus")}
+function pick(r,from){
+ sel=r;office=false;$("office").setAttribute("aria-expanded","false");opener=from||null;show(r.w);
+ chips.forEach((b,q)=>b.setAttribute("aria-pressed",q==r));
  const b=chips.get(r),n=$("stops");n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:RM?"auto":"smooth"});fly(r)}
-function leave(){moved=false;if($("info").contains(document.activeElement))(opener||chips.get(sel)||$("home")).focus({preventScroll:true});sel=null;$("info").classList.remove("open");stage.classList.remove("focus");chips.forEach(b=>b.setAttribute("aria-pressed","false"));fly(null)}
+function leave(){office=false;$("office").setAttribute("aria-expanded","false");moved=false;if($("info").contains(document.activeElement))(opener||chips.get(sel)||$("home")).focus({preventScroll:true});sel=null;$("info").classList.remove("open");stage.classList.remove("focus");chips.forEach(b=>b.setAttribute("aria-pressed","false"));fly(null)}
 $("close").onclick=$("home").onclick=leave;
-addEventListener("keydown",e=>{if(e.key=="Escape"&&sel)leave()});
+$("office").onclick=()=>{if(office)return leave();if(sel)leave();office=true;opener=$("office");show(ME);$("office").setAttribute("aria-expanded","true")};
+addEventListener("keydown",e=>{if(e.key=="Escape"&&(sel||office))leave()});
 
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),hits=rides.flatMap(r=>r.hits);
 let hover=null,down=null;const touches=new Set();
