@@ -15,7 +15,7 @@ const all=[...WORKS,...MORE],rank=w=>{const i=FIRST.indexOf(w.id);return i<0?99:
 });
 
 const fail=text=>{$("msgText").textContent=text;$("msg").classList.remove("done");
- $("stops").hidden=true;$("night").hidden=true;$("home").hidden=true;$("office").hidden=true};
+ $("stops").hidden=true;$("night").hidden=true;$("home").hidden=true;$("officeBtn").hidden=true};
 let THREE,OrbitControls;
 try{THREE=await import("three");({OrbitControls}=await import("three/addons/controls/OrbitControls.js"))}
 catch(e){console.error(e);return fail("3D 元件載入失敗，可能是網路不通。先看手繪地圖吧！")}
@@ -24,7 +24,7 @@ const canvas=$("view"),stage=$("stage"),small=matchMedia("(max-width:760px)").ma
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"})}
 catch(e){console.error(e);return fail("這台裝置開不了 3D 畫面，先看手繪地圖吧！")}
-canvas.addEventListener("webglcontextlost",()=>fail("3D 畫面中斷了，重新整理可以再試一次，或先看手繪地圖。"));
+canvas.addEventListener("webglcontextlost",()=>{endTour();fail("3D 畫面中斷了，重新整理可以再試一次，或先看手繪地圖。")});
 
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const INK="#1f1b18",T="#2b8a8a",S="#e9b874",B="#b8323a",K="#ec9a96",W="#fffaf0",D="#3b2a2a",G="#6fb36a",WOOD="#b98650",ROAD="#f0d3a2";
@@ -334,13 +334,15 @@ const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:"#ffe9b8",s
 const FW=[[-66,22,-30,"#ff9d96"],[26,26,-66,"#ffd98a"],[60,18,-36,"#7fe0da"]].map(([x,y,z,c],j)=>{const n=80,g=new THREE.BufferGeometry(),p=new Float32Array(n*3),d=Array.from({length:n},(_,i)=>{const q=1-2*(i+.5)/n,r=Math.sqrt(1-q*q);return[cos(i*2.4)*r,q,sin(i*2.4)*r]});g.setAttribute("position",new THREE.BufferAttribute(p,3));
  const m=new THREE.Points(g,new THREE.PointsMaterial({color:c,map:haloTex,size:5,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,y,z);m.frustumCulled=false;scene.add(m);
  return t=>{const u=((t+j*1.7)%5.1)/2.4;m.visible=!RM&&nightK>.5&&u<1;if(!m.visible)return;const r=14*(1-(1-u)**3);d.forEach((q,i)=>{p[i*3]=q[0]*r;p[i*3+1]=q[1]*r-u*u*5;p[i*3+2]=q[2]*r});g.attributes.position.needsUpdate=true;m.material.opacity=(1-u)*1.2}});
-let night=false,nightK=0;
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}}; // 無痕模式等情況存不了就算了
+let night=store.get("park-night")=="1",nightK=+night;
 const cDay=new THREE.Color("#ffffff"),cNight=new THREE.Color("#8fa6dc"),sDay=new THREE.Color("#fff4dd"),sNight=new THREE.Color("#a9c0ff");
 function light(){const k=nightK;amb.color.lerpColors(cDay,cNight,k);amb.intensity=lerp(2,1.15,k);sun.color.lerpColors(sDay,sNight,k);sun.intensity=lerp(1.35,.75,k);
  hatch.lo.value=lerp(.66,.2,k);hatch.hi.value=lerp(.8,.34,k);
  glowMat.color.lerpColors(DAYG,NIGHTG,k);haloMat.opacity=k;stars.material.opacity=k;lamps.forEach(l=>l.intensity=k*55)}
 light();
-$("night").onclick=()=>{night=!night;stage.classList.toggle("night",night);$("night").textContent=night?"白天":"夜晚"};
+const nightUI=()=>{stage.classList.toggle("night",night);$("night").textContent=night?"白天":"夜晚"};nightUI();
+$("night").onclick=()=>{night=!night;nightUI();store.set("park-night",+night)};
 $("night").removeAttribute("aria-pressed");
 
 /* ---------- 鏡頭 ---------- */
@@ -362,7 +364,10 @@ let ready=false,moved=false;ctl.addEventListener("start",()=>moved=true);
 canvas.addEventListener("wheel",e=>{if(tw)e.preventDefault()},{passive:false}); // 飛行中不要捲動整頁
 
 /* ---------- 選設施 ---------- */
-let opener=null,office=false;
+let opener=null,office=false,tour=null;
+// 作品專屬網址：#作品id 或 #office。用 replaceState，不增加瀏覽紀錄
+const setHash=h=>{try{history.replaceState(null,"",location.pathname+location.search+(h?"#"+h:""))}catch{}};
+const tourBtn=make("button","btn tourbtn","導覽全園");tourBtn.type="button";$("stops").append(tourBtn);
 const chips=new Map();
 [...rides].sort((a,b)=>rank(a.w)-rank(b.w)).forEach(r=>{const b=make("button","btn",r.w.tr);b.type="button";b.style.setProperty("--c",r.w.c);b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",`${r.w.tr}：${r.w.n}`);b.onclick=()=>pick(r,b);$("stops").append(b);chips.set(r,b)});
 const fill=(id,list)=>{$(id).replaceChildren(...(list||[]).map(x=>make("li","",x)));$(id).hidden=!list?.length};
@@ -375,13 +380,31 @@ function show(w){ // 作品卡和園長室共用
  $("iName").textContent=w.n;$("iRide").textContent=w.r;$("iDesc").textContent=w.d;$("info").style.setProperty("--c",w.c);
  $("iGo").hidden=!w.u;$("iSoon").hidden=!!w.u||w==ME;if(w.u){$("iGo").href=w.u;$("iGo").textContent=w.t.includes("GitHub")?"看原始碼":"進入作品"}else{$("iGo").removeAttribute("href");$("iSoon").textContent=w.t?`${w.t}，還沒有網址`:""}
  $("info").classList.add("open");stage.classList.add("focus")}
-function pick(r,from){
- sel=r;office=false;$("office").setAttribute("aria-expanded","false");opener=from||null;show(r.w);
+function pick(r,from,touring){
+ if(!touring)endTour();
+ setHash(WORKS.includes(r.w)?r.w.id:"");sel=r;office=false;$("officeBtn").setAttribute("aria-expanded","false");opener=from||null;show(r.w);
  chips.forEach((b,q)=>b.setAttribute("aria-pressed",q==r));
  const b=chips.get(r),n=$("stops");n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:RM?"auto":"smooth"});fly(r)}
-function leave(){office=false;$("office").setAttribute("aria-expanded","false");moved=false;if($("info").contains(document.activeElement))(opener||chips.get(sel)||$("home")).focus({preventScroll:true});sel=null;$("info").classList.remove("open");stage.classList.remove("focus");chips.forEach(b=>b.setAttribute("aria-pressed","false"));fly(null)}
+function leave(){endTour();setHash("");office=false;$("officeBtn").setAttribute("aria-expanded","false");moved=false;if($("info").contains(document.activeElement))(opener||chips.get(sel)||$("home")).focus({preventScroll:true});sel=null;$("info").classList.remove("open");stage.classList.remove("focus");chips.forEach(b=>b.setAttribute("aria-pressed","false"));fly(null)}
 $("close").onclick=$("home").onclick=leave;
-$("office").onclick=()=>{if(office)return leave();if(sel)leave();office=true;opener=$("office");show(ME);$("office").setAttribute("aria-expanded","true")};
+function openOffice(){if(sel)leave();setHash("office");office=true;opener=$("officeBtn");show(ME);$("officeBtn").setAttribute("aria-expanded","true")}
+$("officeBtn").onclick=()=>office?leave():openOffice();
+function openHash(){const h=location.hash.slice(1),r=rides.find(r=>r.w.id==h&&WORKS.includes(r.w));if(r)pick(r);else if(h=="office")openOffice();return!!r||h=="office"}
+addEventListener("hashchange",()=>{if(!openHash())leave()});
+
+/* ---------- 自動導覽：依門票順序逛已上線的作品 ---------- */
+const STOPS=rides.filter(r=>WORKS.includes(r.w)).sort((a,b)=>rank(a.w)-rank(b.w)),STAY=7; // 每站飛到後停留秒數
+function pauseTour(v){if(tour){tour.paused=v;$("tPause").textContent=v?"繼續":"暫停"}}
+function endTour(){tour=null;$("tour").hidden=true;tourBtn.textContent="導覽全園"}
+function nextStop(){
+ if(++tour.i>=STOPS.length)return leave();
+ tour.left=STAY;pauseTour(false);$("tNum").textContent=`導覽 ${tour.i+1} / ${STOPS.length}`;$("tNext").textContent=tour.i==STOPS.length-1?"看全園":"下一站";$("tBar").style.transform="scaleX(0)";
+ pick(STOPS[tour.i],tourBtn,true)}
+function tourTick(sec){if(!tour||tour.paused||tw)return;tour.left-=sec;$("tBar").style.transform=`scaleX(${clamp(1-tour.left/STAY,0,1)})`;if(tour.left<=0)nextStop()}
+tourBtn.onclick=()=>{if(tour)return leave();tour={i:-1};$("tour").hidden=false;tourBtn.textContent="結束導覽";nextStop()};
+$("tPause").onclick=()=>pauseTour(!tour.paused);$("tNext").onclick=nextStop;
+for(const e of["pointerdown","wheel"])canvas.addEventListener(e,()=>{if(tour)endTour()},{passive:true}); // 自己動手看就停止導覽
+for(const e of["wheel","touchmove","pointerdown","keydown"])$("iBody").addEventListener(e,v=>{if(v.key!="Tab")pauseTour(true)},{passive:true}); // 在捲動看內容就先暫停
 addEventListener("keydown",e=>{if(e.key=="Escape"&&(sel||office))leave()});
 
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),hits=rides.flatMap(r=>r.hits);
@@ -399,6 +422,7 @@ let seen=true;new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting}).observ
 let time=2,then=performance.now(),slow=0,frames=0;
 function frame(now){
  requestAnimationFrame(frame);const real=(now-then)/1000,dt=min(.05,real);then=now;if(!seen)return;
+ tourTick(min(.25,real));
  if(!RM)time+=dt;
  if(nightK!=+night){nightK=RM?+night:clamp(nightK+(night?dt:-dt)*1.3,0,1);light()}
  const f=sel?.follow&&!tw?sel.follow:null;if(f)prev.copy(f());
@@ -415,7 +439,7 @@ function frame(now){
  if(++frames>40&&!document.hidden&&real<.5){slow=real>.036?slow+1:max(0,slow-1);if(slow>50&&ratio>1){ratio=max(1,ratio*.75);renderer.setPixelRatio(ratio);renderer.setSize(W0,H0,false);slow=0}else if(slow>90&&renderer.shadowMap.enabled){sun.castShadow=false;renderer.shadowMap.enabled=false;slow=0}}
 }
 resize();{const g=goal(null);camera.position.copy(g.p).multiplyScalar(RM?1:1.45);ctl.target.copy(g.t)}
-ready=true;fly(null,2);new ResizeObserver(resize).observe(stage);
+ready=true;if(!openHash())fly(null,2);new ResizeObserver(resize).observe(stage);
 requestAnimationFrame(frame);$("msg").classList.add("done");
 // 中文字型載完後重畫招牌
 const words=all.map(w=>w.n+w.r).join("")+"即將開幕預留空地湖畔施工區還沒上線的作品小丸童樂園懂了嗎？a²＋b²＝c²ABCTOEIC";
