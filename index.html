@@ -51,7 +51,13 @@ h1{margin:0;font:900 clamp(32px,5vw,60px)/1.1 "Chiron GoRound TC","Noto Sans TC"
  transform:translate(30px,-50%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s,visibility 0s .35s}
 .info.open{transform:translate(0,-50%);opacity:1;visibility:visible;transition-delay:0s}
 .info .body{background:linear-gradient(var(--card),#fffaf000) top/100% 26px no-repeat local,linear-gradient(#fffaf000,var(--card)) bottom/100% 26px no-repeat local,linear-gradient(#1f1b1833,#1f1b1800) top/100% 9px no-repeat,linear-gradient(#1f1b1800,#1f1b1833) bottom/100% 9px no-repeat;overflow-y:auto;overscroll-behavior:contain;margin-right:-10px;padding-right:10px}
-.info .shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:2px solid var(--ink);border-radius:8px;background:#efe4cc;margin:0 0 12px}
+.info .shot{display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;border:2px solid var(--ink);border-radius:8px;background:#efe4cc;margin:0 0 12px;cursor:zoom-in}
+.info .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.info .shot:focus-visible{outline:3px dashed var(--ink);outline-offset:-6px}
+.zoom{width:min(94vw,720px,150vh);max-width:none;padding:0;border:0;background:none;overflow:visible;cursor:zoom-out}
+.zoom::backdrop{background:#1f1b18cc}
+.zoom img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#efe4cc;border:2.5px solid var(--ink);border-radius:10px}
+.zoom .btn{display:block;margin:14px auto 0}
 .info h2{margin:0;font:700 27px/1.25 var(--hand)}
 .info .shot[hidden]~div h2{margin-right:40px}
 .info .ride{margin:2px 0 0;font:700 17px/1.4 var(--hand);color:var(--soft)}
@@ -109,6 +115,14 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
  .info:has(.tour:not([hidden])) h2{margin-right:40px}
 }
 @media (max-width:340px){.tools{left:10px;gap:5px}.tools .btn{padding:6px 9px}}
+/* 直拿且夠高：截圖加高，站名移到標題右邊省一行 */
+@media (max-width:760px) and (min-height:591px){
+ .info:not(:has(.tour:not([hidden]))) .shot:not([hidden])~div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+ .info .desc{flex-basis:100%}
+}
+@media (max-width:760px) and (min-height:660px){.info .shot{height:112px}}
+@media (max-width:380px) and (min-height:660px){.info .shot{height:96px}}
+@media (max-width:760px) and (min-height:740px){.info .shot{height:150px}}
 @media (max-height:590px){.info .shot{display:none}.info h2{margin-right:40px}}
 /* 手機橫拿：3D 區縮進一個螢幕，下方留一條可以往下滑的位置；卡片放右側 */
 @media (orientation:landscape) and (max-height:500px){
@@ -147,7 +161,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
  <aside class="info" id="info">
   <button class="btn close" type="button" id="close" aria-label="關閉，回到全園">✕</button>
   <div class="body" id="iBody" tabindex="0" role="region" aria-label="作品介紹">
-   <img class="shot" id="iImg" alt="" hidden>
+   <button class="shot" type="button" id="iShot" hidden><img id="iImg" alt=""></button>
    <div aria-live="polite"><h2 id="iName"></h2><p class="ride" id="iRide"></p><p class="desc" id="iDesc"></p></div>
    <ul class="tech" id="iTech" aria-label="使用技術"></ul>
    <ul class="pts" id="iPts" aria-label="重點"></ul>
@@ -164,6 +178,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
  <div class="tickets" id="list"></div>
 </section>
 </main>
+<dialog class="zoom" id="zoom" aria-label="作品畫面"><img id="zImg" alt=""><button class="btn" type="button">關閉</button></dialog>
 <footer>流失預測的連結會開到 GitHub 原始碼；部分作品使用免費主機，閒置後第一次使用要等一下，時間寫在門票上。</footer>
 <noscript><p style="text-align:center">3D 樂園需要開啟 JavaScript。</p></noscript>
 <script src="works.js"></script>

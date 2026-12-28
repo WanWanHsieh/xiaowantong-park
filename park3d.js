@@ -373,9 +373,10 @@ const tourBtn=make("button","btn tourbtn","導覽全園");tourBtn.type="button";
 const chips=new Map();
 [...rides].sort((a,b)=>rank(a.w)-rank(b.w)).forEach(r=>{const b=make("button","btn",r.w.tr);b.type="button";b.style.setProperty("--c",r.w.c);b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",`${r.w.tr}：${r.w.n}`);b.onclick=()=>pick(r,b);$("stops").append(b);chips.set(r,b)});
 const fill=(id,list)=>{$(id).replaceChildren(...(list||[]).map(x=>make("li","",x)));$(id).hidden=!list?.length};
-const img=$("iImg");img.onload=()=>img.style.opacity=1;img.onerror=()=>img.hidden=true;
+const img=$("iImg"),shot=$("iShot"),zoom=$("zoom");img.onload=()=>img.style.opacity=1;img.onerror=()=>shot.hidden=true;
+shot.onclick=()=>{$("zImg").src=img.src;$("zImg").alt=img.alt;zoom.showModal()};zoom.onclick=()=>zoom.close(); // 點截圖看完整畫面，點任何地方關閉
 function show(w){ // 作品卡和園長室共用
- img.hidden=!w.img;img.style.opacity=0;if(w.img){img.alt=`${w.n} 的畫面`;img.src=w.img}
+ shot.hidden=!w.img;img.style.opacity=0;if(w.img){img.alt=`${w.n} 的畫面`;shot.setAttribute("aria-label",`放大 ${w.n} 的畫面`);img.src=w.img}
  fill("iTech",w.k);fill("iPts",w.p);$("iWait").textContent=w.w||"";$("iWait").hidden=!w.w;$("iBody").scrollTop=0;
  $("iBody").setAttribute("aria-label",w==ME?"關於園長":"作品介紹");
  const src=w.s&&w.s!=w.u;$("iSrc").hidden=!src;if(src){$("iSrc").href=w.s;$("iSrc").textContent=w==ME?"GitHub":"原始碼"}
@@ -407,7 +408,7 @@ tourBtn.onclick=()=>{if(tour)return leave();tour={i:-1};$("tour").hidden=false;t
 $("tPause").onclick=()=>pauseTour(!tour.paused);$("tNext").onclick=nextStop;
 for(const e of["pointerdown","wheel"])canvas.addEventListener(e,()=>{if(tour)endTour()},{passive:true}); // 自己動手看就停止導覽
 for(const e of["wheel","touchmove","pointerdown","keydown"])$("iBody").addEventListener(e,v=>{if(v.key!="Tab")pauseTour(true)},{passive:true}); // 在捲動看內容就先暫停
-addEventListener("keydown",e=>{if(e.key=="Escape"&&(sel||office))leave()});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!zoom.open&&(sel||office))leave()});
 
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),hits=rides.flatMap(r=>r.hits);
 let hover=null,down=null;const touches=new Set();
