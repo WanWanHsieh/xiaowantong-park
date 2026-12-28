@@ -95,7 +95,8 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 @media (max-height:720px){.info .shot{aspect-ratio:auto;height:84px}}
 @media (max-width:760px){
  .head{top:14px}.head p{display:none}
- .tools{top:62px;left:16px;right:auto;gap:8px}
+ .tools{top:62px;left:16px;right:auto;gap:8px;transition:top .35s}
+ .focus .tools{top:14px}
  .tools .btn{font-size:15px;padding:6px 11px}
  .stops{justify-content:flex-start}
  .info{left:14px;right:14px;top:auto;bottom:76px;width:auto;padding:16px 18px 18px;transform:translateY(30px)}
@@ -104,9 +105,29 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
  .info .shot{aspect-ratio:auto;height:84px;margin-bottom:8px}
  .info .pts{margin-bottom:4px}
  .info h2{font-size:23px}.info .desc{line-height:1.5}
+ .info:has(.tour:not([hidden])) .shot{display:none}
+ .info:has(.tour:not([hidden])) h2{margin-right:40px}
 }
 @media (max-width:340px){.tools{left:10px;gap:5px}.tools .btn{padding:6px 9px}}
 @media (max-height:590px){.info .shot{display:none}.info h2{margin-right:40px}}
+/* 手機橫拿：3D 區縮進一個螢幕，下方留一條可以往下滑的位置；卡片放右側 */
+@media (orientation:landscape) and (max-height:500px){
+ .stage{--cw:min(340px,46vw);min-height:0;height:calc(100vh - 44px);height:calc(100svh - 44px)}
+ .head{top:8px;left:16px}.head p{display:none}h1{font-size:28px}
+ .tools{top:46px;left:16px;right:auto;gap:8px;flex-wrap:wrap;max-width:calc(100vw - var(--cw) - 40px);transition:top .35s}
+ .focus .tools{top:10px}
+ .tools .btn{font-size:15px;padding:6px 11px}
+ .stops{justify-content:flex-start;padding:8px 16px 10px}
+ .focus .stops{right:calc(var(--cw) + 24px)}
+ .info{left:auto;right:16px;top:8px;bottom:14px;width:var(--cw);max-height:none;padding:12px 16px 12px;transform:translateX(30px)}
+ .info.open{transform:none}
+ .info .body{flex:1}
+ .info h2{font-size:22px}.info .desc{margin:4px 0 8px;line-height:1.5}
+ .info .wait{margin-top:4px;font-size:13px}
+ .info .tour{margin-top:6px;padding-top:9px}
+ .info .acts{padding-top:8px}.info .acts .btn{font-size:16px;padding:5px 12px}
+ .band{padding-top:4px}.band>h2{font-size:26px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
