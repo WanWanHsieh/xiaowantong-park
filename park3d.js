@@ -350,16 +350,18 @@ const ctl=new OrbitControls(camera,canvas);
 Object.assign(ctl,{enableDamping:!RM,dampingFactor:.08,minDistance:14,maxPolarAngle:1.46,screenSpacePanning:false,zoomSpeed:.8});
 let W0=1,H0=1,sel=null,tw=null;const off=[0,0],prev=V(),tmp=V();
 const tan=()=>Math.tan(camera.fov*PI/360);
+const LAND=matchMedia("(orientation:landscape) and (max-height:500px)"); // 手機橫拿，和 index.html 的條件一致
 const goal=r=>{ // 回傳 {目標點, 鏡頭位置, 畫面偏移}
- const a=W0/H0,phone=W0<=760;
- if(!r){const d=max(66/tan()/1.24,(phone?54:63)/(tan()*a));return{t:V(0,2,phone?4:3),p:(phone?V(.1,1.5,1):V(.26,.72,1)).normalize().multiplyScalar(d).add(V(0,2,3)),o:[0,phone?0:H0*.02]}}
- const t=r.follow?r.follow().clone().setY(3):r.look.clone(),usableW=phone?1:max(.5,1-390/W0),usableH=phone?.5:.82;
+ const a=W0/H0,land=LAND.matches,phone=!land&&W0<=760;
+ if(!r){const d=max(66/tan()/1.24,(phone?54:63)/(tan()*a));return{t:V(0,2,phone?4:3),p:(phone?V(.1,1.5,1):V(.26,.72,1)).normalize().multiplyScalar(d*(land?1.12:1)).add(V(0,2,3)),o:[land?(office?W0*.24:-W0*.1):0,phone?0:H0*(land?.06:.02)]}}
+ const t=r.follow?r.follow().clone().setY(3):r.look.clone(),card=$("info"),side=land?card.offsetWidth+16:390,usableW=phone?1:max(.5,1-side/W0);
+ const top=58,free=max(90,card.offsetTop-top),usableH=phone?min(.5,(free+24)/H0):land?.66:.82; // 直拿：設施放在按鈕列和卡片之間
  const d=r.size/tan()/min(usableH,a*usableW)*1.05;
- return{t,p:r.dir.clone().multiplyScalar(d*(r.follow?1.5:1)).add(t),o:phone?[0,H0*.17]:[min(195,W0*.2),0]}};
+ return{t,p:r.dir.clone().multiplyScalar(d*(r.follow?1.5:1)).add(t),o:phone?[0,H0/2-top-free/2]:[land?side/2:min(195,W0*.2),0]}};
 const setOff=()=>camera.setViewOffset(W0,H0,off[0],off[1],W0,H0);
 function fly(r,sec=1.5){tw={r,p:camera.position.clone(),t:ctl.target.clone(),o:[...off],k:0,sec:RM?0:sec};ctl.enabled=false}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h||(w==W0&&h==H0))return;W0=w;H0=h;renderer.setSize(w,h,false);camera.aspect=w/h;setOff();
- ctl.maxDistance=goal(null).p.length()*1.25;if(ready&&(sel||!moved))fly(sel,.4)} // 自己轉過的視角不重置
+ ctl.maxDistance=goal(null).p.length()*1.25;if(ready&&(sel||!moved))fly(sel,.4);else if(ready){[off[0],off[1]]=goal(null).o;setOff()}} // 自己轉過的視角不重置，只更新畫面偏移
 let ready=false,moved=false;ctl.addEventListener("start",()=>moved=true);
 canvas.addEventListener("wheel",e=>{if(tw)e.preventDefault()},{passive:false}); // 飛行中不要捲動整頁
 
@@ -387,7 +389,7 @@ function pick(r,from,touring){
  const b=chips.get(r),n=$("stops");n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:RM?"auto":"smooth"});fly(r)}
 function leave(){endTour();setHash("");office=false;$("officeBtn").setAttribute("aria-expanded","false");moved=false;if($("info").contains(document.activeElement))(opener||chips.get(sel)||$("home")).focus({preventScroll:true});sel=null;$("info").classList.remove("open");stage.classList.remove("focus");chips.forEach(b=>b.setAttribute("aria-pressed","false"));fly(null)}
 $("close").onclick=$("home").onclick=leave;
-function openOffice(){if(sel)leave();setHash("office");office=true;opener=$("officeBtn");show(ME);$("officeBtn").setAttribute("aria-expanded","true")}
+function openOffice(){if(sel)leave();setHash("office");office=true;opener=$("officeBtn");show(ME);if(LAND.matches)fly(null);$("officeBtn").setAttribute("aria-expanded","true")}
 $("officeBtn").onclick=()=>office?leave():openOffice();
 function openHash(){const h=location.hash.slice(1),r=rides.find(r=>r.w.id==h&&WORKS.includes(r.w));if(r)pick(r);else if(h=="office")openOffice();return!!r||h=="office"}
 addEventListener("hashchange",()=>{if(!openHash())leave()});
