@@ -117,7 +117,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 
 <div class="mtool"><span id="mtip">字太小可以放大地圖，或直接點下方門票</span><button type="button" id="zoomBtn" aria-pressed="false">放大地圖</button></div>
 <section class="map" aria-label="遊樂園地圖">
-<svg id="park" viewBox="0 0 1200 1370" role="group" aria-label="手繪遊樂園地圖，每個設施是一個作品，下方湖畔施工區放還沒上線的作品">
+<svg id="park" viewBox="0 0 1200 1370" role="group" aria-label="手繪遊樂園地圖，每個設施是一個作品">
 <defs>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .5 0"/></filter>
 </defs>
@@ -134,7 +134,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 <h2>園區導覽</h2>
 <svg class="brush" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 C200 7 420 6 640 5 C800 4 920 3 1000 4 L1000 12 C900 13 780 12 640 13 C420 14 200 13 0 11Z" fill="#1f1b18"/></svg>
 </div>
-<p class="lead">點門票就能開啟作品。地圖下方的湖畔施工區放的是還沒上線的作品，所以沒有網址、不能點；上線後會搬進主園區。</p>
+<p class="lead">點門票就能開啟作品。<span id="soonNote" hidden>地圖下方的湖畔施工區放的是還沒上線的作品，所以沒有網址、不能點；上線後會搬進主園區。</span></p>
 <div class="tickets" id="list"></div>
 </section>
 
@@ -257,8 +257,6 @@ const TYPES={
  tower:(x,y,c)=>[["e",x,y,140,30,S],["r",x-12,y-176,24,174,W],["l",x-12,y-120,x+12,y-100,1.2],["l",x-12,y-70,x+12,y-50,1.2],
   ["g","drop",[["r",x-38,y-160,76,22,c],["c",x-24,y-166,12,K],["c",x,y-166,12,T],["c",x+24,y-166,12,S]]],["p",[[x-26,y-176],[x,y-206],[x+26,y-176]],c]]
 };
-const emptyLot=(x,y)=>{const o=[["e",x,y,180,40,null]];for(const dx of[-70,-24,24,70])o.push(["l",x+dx,y-4,x+dx,y-30,2]);
- o.push(["d",`M${x-70} ${y-26} Q${x-47} ${y-18} ${x-24} ${y-26} Q${x} ${y-18} ${x+24} ${y-26} Q${x+47} ${y-18} ${x+70} ${y-26}`,null],["p",[[x-8,y+6],[x,y-18],[x+8,y+6]],B]);return o};
 MORE.slice(0,SLOTS.length).forEach((m,k)=>{const{g:[x,y],s:[sx,sy]}=SLOTS[k];R.push(Object.assign({},m,{s:[sx,sy,k%2?1.5:-1.5],ops:()=>(TYPES[m.type]||TYPES.booth)(x,y,m.c||S)}))});
 
 /* ---------- background: path, pond, trees, compass, frame ---------- */
@@ -277,8 +275,8 @@ draw([["e",600,1085,300,130,T]],bg);
 [0,-1.5].forEach(dl=>bg.appendChild(el("ellipse",{class:"rip",cx:600,cy:1088,rx:90,ry:30,fill:"none",stroke:W,"stroke-width":2,style:`animation-delay:${dl}s`})));
 // 小船在島的前面划（島在湖中間）
 {const b=el("g",{class:"row"});draw([["d","M572 1130 q28 18 56 0 l-8 -10 h-40Z",B],["l",584,1120,560,1138,1.6],["l",616,1120,640,1138,1.6]],b);bg.appendChild(b)}
-// district sign
-{const g=el("g",{transform:"rotate(-2 760 900)"});draw([["l",700,920,700,950,3],["l",820,920,820,950,3],["r",672,872,176,52,S],["tx",760,898,"湖畔施工區",24,INK,700],["tx",760,916,"還沒上線的作品",14,INK,700]],g);bg.appendChild(g)}
+// district sign：有還沒上線的作品才放
+if(MORE.length){document.getElementById("soonNote").hidden=false;const g=el("g",{transform:"rotate(-2 760 900)"});draw([["l",700,920,700,950,3],["l",820,920,820,950,3],["r",672,872,176,52,S],["tx",760,898,"湖畔施工區",24,INK,700],["tx",760,916,"還沒上線的作品",14,INK,700]],g);bg.appendChild(g)}
 draw([["e",600,492,130,42,T],["g","jet",[["l",600,488,600,446,1.6],["l",600,488,582,456,1.4],["l",600,488,618,456,1.4]]]],bg);
 [0,-1.5].forEach(dl=>bg.appendChild(el("ellipse",{class:"rip",cx:598,cy:494,rx:52,ry:15,fill:"none",stroke:W,"stroke-width":2,style:`animation-delay:${dl}s`})));
 const tree=(x,y,r)=>{shape(["l",x,y+r*.6,x,y+r*1.6,2],bg);if(rc)bg.appendChild(rc.circle(x,y,r*2,ro({fill:T,fillStyle:"hachure",hachureGap:5,fillWeight:1.4,hachureAngle:-40})));else shape(["c",x,y,r*2,T],bg)};
@@ -303,12 +301,6 @@ R.forEach((o,i)=>{
  pl.appendChild(sg);
  const sh=o.u?el("a",{class:"sign","data-i":i,href:o.u,target:"_blank",rel:"noopener",tabindex:-1,"aria-hidden":"true"}):el("g",{class:"sign","data-i":i,"aria-hidden":"true"});
  sh.style.setProperty("--dl",(1.2+i*.12)+"s");sh.appendChild(pl);signs.appendChild(sh);
-});
-// empty lots for future works
-SLOTS.slice(MORE.length).forEach(({g:[x,y],s:[sx,sy]},k)=>{
- const lot=el("g",{"aria-hidden":"true"});lot.style.setProperty("--dl",(1.6+k*.1)+"s");draw(emptyLot(x,y),lot);
- const sg=el("g",{transform:`rotate(${k%2?1.5:-1.5} ${sx} ${sy})`});draw([["l",sx,sy+24,sx,sy+46,3],["r",sx-80,sy-26,160,52,"#f3ead6"],["tx",sx,sy+1,"即將開幕",22,INK,700],["tx",sx,sy+20,"預留空地",14,"#7a5a2a",700]],sg);
- lot.appendChild(sg);scene.appendChild(lot);
 });
 if(!RM){svg.querySelectorAll("#bg path,#scene path,#signs path").forEach(p=>p.setAttribute("pathLength","1"));svg.classList.add("intro")}
 const pair=i=>document.querySelectorAll(`#park [data-i="${i}"]`);

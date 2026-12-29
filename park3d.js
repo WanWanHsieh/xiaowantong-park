@@ -282,7 +282,7 @@ const train={};
  const boat=kit().add(new THREE.SphereGeometry(1,14,8,0,TAU,PI/2,PI/2),B,0,.75,0,{s:[.95,.75,2]}).cyl(1,1,.12,WOOD,0,.7,0,{s:[.95,1,2],n:16}).ball(.55,"#f3cfae",0,2.1,-.2,{n:12}).cyl(.3,.65,1.1,T,0,.8,-.2,{n:10}).cyl(0,.75,.6,S,0,2.4,-.2,{n:14}).bar(V(-.4,1.4,.1),V(-2,.1,.8),.08,WOOD).bar(V(.4,1.4,.1),V(2,.1,.8),.08,WOOD).build(scene),aim=V();
  const path=curve(round(11.4,7.2,...LAKE,24),true);tick(t=>{const u=(t*.018+.2)%1,p=path.getPointAt(u);boat.position.set(p.x,.1+sin(t*1.7)*.07,p.z);boat.lookAt(aim.copy(boat.position).add(path.getTangentAt(u)));boat.rotation.z=sin(t*1.4)*.05})}
 
-/* ---------- 湖畔施工區：依 works.js 的 MORE 依序蓋 ---------- */
+/* ---------- 湖畔施工區：依 works.js 的 MORE 依序蓋，沒有作品時整區不顯示 ---------- */
 const TYPES={
  booth(g,c){const k=kit().cyl(5.4,5.6,.3,S,0,0,0,{n:28}).box(7,3,3.6,W,0,.3,0).box(7.6,.35,4.2,WOOD,0,3.3,0);
   for(const x of[-3.3,3.3])for(const z of[-1.7,1.7])k.bar(V(x,3.4,z),V(x,7.4,z),.14,D);
@@ -295,11 +295,7 @@ const TYPES={
   tick(t=>{plate.rotation.y=t*.3;cups.forEach((q,i)=>q.rotation.y=-t*(1+i*.25))});const f=kit();for(const x of[-6,6])f.cyl(0,.6,1.6,B,x,0,2);f.build(g)}};
 const SLOTS=[[-32,17],[32,17],[-31.5,28.5],[31.5,28.5],[-23,40],[23,40]];
 MORE.slice(0,SLOTS.length).forEach((w,i)=>{const r=ride(w,...SLOTS[i],{hit:[10,10,8],sign:[0,.8,5.6],y:4.5,size:9});(TYPES[w.type]||TYPES.booth)(r.g,w.c||S)});
-SLOTS.slice(MORE.length).forEach(([x,z])=>{const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- const k=kit().cyl(4,4.1,.15,ROAD,0,0,0,{n:26}).cyl(.1,.75,1.7,B,0,.2,0,{n:12}).cyl(.42,.56,.4,W,0,.75,0,{n:12,ol:0}).box(1.7,.2,1.7,B,0,.1,0),P=Array.from({length:8},(_,i)=>V(cos(i/8*TAU+.4)*3.8,0,sin(i/8*TAU+.4)*3.8));
- P.forEach((p,i)=>{const q=P[(i+1)%8],mid=p.clone().lerp(q,.5);k.cyl(.13,.15,1.7,WOOD,p.x,0,p.z,{n:6}).bar(p.clone().setY(1.5),mid.clone().setY(1.1),.05,INK,{ol:0,n:4}).bar(mid.setY(1.1),q.clone().setY(1.5),.05,INK,{ol:0,n:4})});
- k.cyl(.13,.16,1.2,D,0,0,4.7,{n:6});k.build(g);sign(g,"即將開幕","預留空地",WOOD,0,.7,4.8,{k:.62,bg:"#f3ead6"})});
-kit().cyl(.16,.2,1.6,D,12,0,11.4,{n:7}).build(scene);sign(scene,"湖畔施工區","還沒上線的作品",INK,12,1.2,11.5,{k:.8,bg:S});
+if(MORE.length){kit().cyl(.16,.2,1.6,D,12,0,11.4,{n:7}).build(scene);sign(scene,"湖畔施工區","還沒上線的作品",INK,12,1.2,11.5,{k:.8,bg:S});$("soonNote").hidden=false}
 
 /* ---------- 大門、噴水池、樹、雲、小丸人 ---------- */
 {const k=kit();for(const x of[-5.4,5.4]){k.box(2,8,2,W,x,0,44).box(2.5,.6,2.5,S,x,8,44).cyl(0,1.9,2.6,x<0?T:B,x,8.6,44,{n:4,r:[0,PI/4,0]}).ball(.35,S,x,11.4,44,{glow:1,halo:1,n:8})}
@@ -445,6 +441,6 @@ resize();{const g=goal(null);camera.position.copy(g.p).multiplyScalar(RM?1:1.45)
 ready=true;if(!openHash())fly(null,2);new ResizeObserver(resize).observe(stage);
 requestAnimationFrame(frame);$("msg").classList.add("done");
 // 中文字型載完後重畫招牌
-const words=all.map(w=>w.n+w.r).join("")+"即將開幕預留空地湖畔施工區還沒上線的作品小丸童樂園懂了嗎？a²＋b²＝c²ABCTOEIC";
+const words=all.map(w=>w.n+w.r).join("")+"湖畔施工區還沒上線的作品小丸童樂園懂了嗎？a²＋b²＝c²ABCTOEIC";
 Promise.allSettled([document.fonts.load("700 40px 'LXGW WenKai TC'",words),document.fonts.load("900 40px 'Chiron GoRound TC'","小丸童樂園")]).then(()=>redraw.forEach(f=>f()));
 })();
