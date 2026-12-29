@@ -26,7 +26,6 @@ WORKS:[
    type 可選 booth（攤位）、balloon（熱氣球）、tower（自由落體塔）、teacup（咖啡杯，會加施工圍欄）。
    例：{n:"作品名稱",r:"路牌副標",tr:"門票直排字",u:"",t:"開發中",c:"#e9b874",d:"一句話說明",type:"booth"} */
 MORE:[
- {n:"python-learning",r:"商品 API 練習攤",tr:"練習攤位",u:"",t:"本機練習",c:"#e9b874",d:"用 FastAPI＋SQLAlchemy＋Alembic 寫的商品新增、查詢、修改、刪除 API 練習，在本機執行，沒有畫面也沒有線上網址。",type:"booth"}
 ],
 /* 園長室的自我介紹 */
 ME:{n:"園長 WanWan",r:"全端工程師",c:"#e9b874",
