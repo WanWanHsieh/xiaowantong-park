@@ -282,6 +282,22 @@ const train={};
  const boat=kit().add(new THREE.SphereGeometry(1,14,8,0,TAU,PI/2,PI/2),B,0,.75,0,{s:[.95,.75,2]}).cyl(1,1,.12,WOOD,0,.7,0,{s:[.95,1,2],n:16}).ball(.55,"#f3cfae",0,2.1,-.2,{n:12}).cyl(.3,.65,1.1,T,0,.8,-.2,{n:10}).cyl(0,.75,.6,S,0,2.4,-.2,{n:14}).bar(V(-.4,1.4,.1),V(-2,.1,.8),.08,WOOD).bar(V(.4,1.4,.1),V(2,.1,.8),.08,WOOD).build(scene),aim=V();
  const path=curve(round(11.4,7.2,...LAKE,24),true);tick(t=>{const u=(t*.018+.2)%1,p=path.getPointAt(u);boat.position.set(p.x,.1+sin(t*1.7)*.07,p.z);boat.lookAt(aim.copy(boat.position).add(path.getTangentAt(u)));boat.rotation.z=sin(t*1.4)*.05})}
 
+/* 魔藥大釜：藥水會冒泡，旁邊擺著藥水瓶 */
+{const r=ride(work("cauldron"),32,17,{hit:[13,12,10],sign:[-4.6,.3,6.4],y:4.8,size:9.5}),b=kit(),P="#7d5fb0",L="#8fd694",IRON="#4b4058";
+ b.cyl(6,6.2,.4,S,0,0,0,{n:30});
+ for(let i=0;i<7;i++){const a=i/7*TAU;b.ball(.75,"#cfc3b4",cos(a)*3.6,.7,sin(a)*3.6,{s:[1,.75,1],n:8})}
+ for(let i=0;i<3;i++){const a=i/3*TAU+.5;b.bar(V(cos(a)*2.6,2.6,sin(a)*2.6),V(cos(a)*3.5,.4,sin(a)*3.5),.32,D)}
+ for(const a of[.3,1.35,2.4])b.bar(V(cos(a)*2.4,.75,sin(a)*2.4),V(-cos(a)*2.4,.75,-sin(a)*2.4),.34,WOOD);
+ b.cyl(0,.9,1.7,S,-.7,.9,.9,{n:7,glow:1,halo:1}).cyl(0,.7,1.3,B,.8,.9,1,{n:7});
+ b.add(new THREE.SphereGeometry(4,26,14,0,TAU,.82,PI-.82),IRON,0,5.1,0,{s:[1.08,.92,1.08]});
+ b.cyl(3.1,3.1,.2,L,0,7.4,0,{n:30,ol:0}).torus(3.25,.34,P,0,7.65,0,{r:[PI/2,0,0]});
+ for(const s of[-1,1])b.torus(.75,.2,S,s*4.55,5.6,0,{n:16});
+ b.bar(V(1.2,7.3,-.6),V(3.6,11.2,-1.8),.2,WOOD).ball(.4,S,3.6,11.2,-1.8,{n:10});
+ for(const[x,z,c,k]of[[4.9,3.3,B,1],[3.5,4.5,T,.8],[5.6,1.6,S,.8]])b.ball(.75*k,c,x,.4+.7*k,z,{n:12}).cyl(.26*k,.3*k,.8*k,W,x,.4+1.25*k,z,{n:10}).cyl(.2*k,.2*k,.3*k,WOOD,x,.4+2.05*k,z,{n:8});
+ b.build(r.g);
+ const pops=Array.from({length:6},(_,i)=>kit().ball(.5,i%3?L:W,0,0,0,{n:10}).build(r.g,0,0,0,false));
+ tick(t=>pops.forEach((o,i)=>{const u=(t*.32+i/6)%1,a=i*2.4;o.position.set(cos(a)*(.5+i*.3)+sin(t*2+i)*.2,7.5+u*4.6,sin(a)*(.5+i*.3));o.scale.setScalar(max(.001,sin(min(1,u*1.15)*PI)*(.6+i%3*.3)))}))}
+
 /* ---------- 湖畔施工區：依 works.js 的 MORE 依序蓋，沒有作品時整區不顯示 ---------- */
 const TYPES={
  booth(g,c){const k=kit().cyl(5.4,5.6,.3,S,0,0,0,{n:28}).box(7,3,3.6,W,0,.3,0).box(7.6,.35,4.2,WOOD,0,3.3,0);
@@ -293,7 +309,7 @@ const TYPES={
   const s=kit();for(const[w,d,x,z]of[[4.6,1,0,1.5],[4.6,1,0,-1.5],[1,2.2,1.8,0],[1,2.2,-1.8,0]])s.box(w,1,d,c,x,0,z);[K,T,S].forEach((q,i)=>s.ball(.5,q,-1.4+i*1.4,1.5,1.5,{n:10}));const o=s.build(g);tick(t=>{const u=(t/5)%1;o.position.y=u<.55?lerp(1,11.4,ease(u/.55)):u<.72?11.4:u<.84?lerp(11.4,1,((u-.72)/.12)**2):1})},
  teacup(g,c){const plate=kit().cyl(5.2,5.4,.6,W,0,0,0,{n:32}).torus(4.8,.14,c,0,.65,0,{r:[PI/2,0,0]}).build(g),cups=[B,T,S].map((q,i)=>{const a=i/3*TAU;return kit().cyl(1.7,1,1.7,q,0,0,0).cyl(1.45,1.45,.1,D,0,1.66,0,{ol:0}).torus(.6,.16,q,1.7,.9,0,{n:14}).ball(.5,"#f3cfae",0,2.1,0,{n:10}).build(plate,cos(a)*2.9,.6,sin(a)*2.9)});
   tick(t=>{plate.rotation.y=t*.3;cups.forEach((q,i)=>q.rotation.y=-t*(1+i*.25))});const f=kit();for(const x of[-6,6])f.cyl(0,.6,1.6,B,x,0,2);f.build(g)}};
-const SLOTS=[[-32,17],[32,17],[-31.5,28.5],[31.5,28.5],[-23,40],[23,40]];
+const SLOTS=[[-32,17],[-31.5,28.5],[31.5,28.5],[-23,40],[23,40]];
 MORE.slice(0,SLOTS.length).forEach((w,i)=>{const r=ride(w,...SLOTS[i],{hit:[10,10,8],sign:[0,.8,5.6],y:4.5,size:9});(TYPES[w.type]||TYPES.booth)(r.g,w.c||S)});
 if(MORE.length){kit().cyl(.16,.2,1.6,D,12,0,11.4,{n:7}).build(scene);sign(scene,"湖畔施工區","還沒上線的作品",INK,12,1.2,11.5,{k:.8,bg:S});$("soonNote").hidden=false}
 
