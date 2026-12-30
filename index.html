@@ -42,6 +42,7 @@ h1{margin:0;font:900 clamp(32px,5vw,60px)/1.1 "Chiron GoRound TC","Noto Sans TC"
 .btn:focus-visible,a.tk:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .night .btn:focus-visible{outline-color:#fff}
 .tools{position:absolute;right:max(3vw,16px);top:22px;display:flex;gap:12px}
+#music{position:relative;z-index:1} /* 3D 載入失敗的訊息蓋住整區時，仍要關得掉音樂 */
 .stops{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;overflow-x:auto;padding:10px max(3vw,16px) 16px;scrollbar-width:none;justify-content:safe center}
 .stops::-webkit-scrollbar{display:none}
 .stops .btn{flex:none;box-shadow:3px 3px 0 var(--c,var(--ink))}
@@ -104,6 +105,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
  .tools{top:62px;left:16px;right:auto;gap:8px;transition:top .35s}
  .focus .tools{top:14px}
  .tools .btn{font-size:15px;padding:6px 11px}
+ #music{position:absolute;left:calc(100vw - 85px);top:-48px;transition:top .35s}.focus #music{top:48px} /* 一排放不下，移到標題右邊 */
  .stops{justify-content:flex-start}
  .info{left:14px;right:14px;top:auto;bottom:76px;width:auto;padding:16px 18px 18px;transform:translateY(30px)}
  .info.open{transform:none}
@@ -131,6 +133,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
  .tools{top:46px;left:16px;right:auto;gap:8px;flex-wrap:wrap;max-width:calc(100vw - var(--cw) - 40px);transition:top .35s}
  .focus .tools{top:10px}
  .tools .btn{font-size:15px;padding:6px 11px}
+ .tools #music{position:relative;left:auto;top:auto}
  .stops{justify-content:flex-start;padding:8px 16px 10px}
  .focus .stops{right:calc(var(--cw) + 24px)}
  .info{left:auto;right:16px;top:8px;bottom:14px;width:var(--cw);max-height:none;padding:12px 16px 12px;transform:translateX(30px)}
@@ -156,6 +159,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
   <button class="btn" type="button" id="home">看全園</button>
   <button class="btn" type="button" id="officeBtn" aria-expanded="false" aria-controls="info">園長室</button>
   <a class="btn" href="map.html">手繪地圖</a>
+  <button class="btn" type="button" id="music" aria-label="背景音樂" aria-pressed="false" hidden></button>
  </div>
  <nav class="stops" id="stops" aria-label="設施站牌"></nav>
  <aside class="info" id="info">
@@ -181,6 +185,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 <dialog class="zoom" id="zoom" aria-label="作品畫面"><img id="zImg" alt=""><button class="btn" type="button">關閉</button></dialog>
 <footer>流失預測的連結會開到 GitHub 原始碼；部分作品使用免費主機，閒置後第一次使用要等一下，時間寫在門票上。</footer>
 <noscript><p style="text-align:center">3D 樂園需要開啟 JavaScript。</p></noscript>
+<script src="music.js"></script>
 <script src="works.js"></script>
 <script src="park3d.js"></script>
 </body>
