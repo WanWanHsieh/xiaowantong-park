@@ -28,9 +28,12 @@
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .hand{font-family:"LXGW WenKai TC","Noto Sans TC",cursive}
-header{padding:26px max(5vw,16px) 0;max-width:1300px;margin:0 auto}
+header{position:relative;padding:26px max(5vw,16px) 0;max-width:1300px;margin:0 auto}
 h1{margin:0;font:900 clamp(40px,7vw,68px)/1.1 "Chiron GoRound TC","Noto Sans TC",sans-serif;color:var(--red);letter-spacing:.06em;
  text-shadow:4px 4px 0 var(--teal)}
+.music{position:absolute;right:max(5vw,16px);top:26px;padding:6px 12px;font-size:18px;line-height:1.3;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:18px 6px 16px 5px/6px 16px 5px 18px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.music:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.music[hidden]{display:none}
 header p{margin:6px 0 0;font:400 19px "LXGW WenKai TC","Noto Sans TC",sans-serif;color:var(--soft)}
 .to3d{display:inline-block;margin-left:10px;padding:1px 14px;color:var(--ink);background:var(--sand);text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:18px 6px 16px 5px/6px 16px 5px 18px;box-shadow:3px 3px 0 var(--ink)}
 .to3d:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
@@ -111,6 +114,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 <body>
 <header>
 <h1>小丸童樂園</h1>
+<button class="music" type="button" id="music" aria-label="背景音樂" aria-pressed="false" hidden></button>
 <p>點設施或路牌，就會開啟那個作品 <a class="to3d" href="index.html">進入 3D 樂園</a></p>
 <svg class="brush" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 C120 5 300 6 520 5 C700 4 860 3 1000 2 L1000 11 C860 13 700 12 520 13 C300 14 120 12 0 11Z" fill="#1f1b18"/><path d="M40 8 L70 7 M300 6 L330 6 M760 5 L790 5" stroke="#fbf4e4" stroke-width="1.5"/></svg>
 </header>
@@ -140,6 +144,7 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:14px;text-align:
 
 <footer>流失預測的連結會開到 GitHub 原始碼；放在 Render 免費方案的網站閒置後第一次開啟要等約一分鐘。</footer>
 
+<script src="music.js"></script>
 <script src="works.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
