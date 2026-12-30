@@ -20,8 +20,10 @@ WORKS:[
   k:["JavaScript","PWA"],p:["4,044 個核心單字，附音標與例句","依間隔複習安排每天的單字"],s:"https://github.com/WanWanHsieh/toeic-vocab",img:"img/train.webp"},
  {id:"island",n:"單字冒險島",r:"湖心寶藏島",tr:"寶藏島",u:"https://wanwanhsieh.github.io/kids-word-quest/",t:"線上網站",c:"#4f9a4a",d:"課本英文單字闖關遊戲，學習卡、聽音選圖、拼字挑戰，答錯的字會進複習島，可加到手機主畫面。",
   k:["Vue 3","TypeScript","PWA"],p:["每本課本 20 關，走 3D 小島地圖","第一次連網打開後，斷網也能玩"],s:"https://github.com/WanWanHsieh/kids-word-quest",img:"img/island.webp"},
+ {id:"cauldron",n:"魔法藥水工廠",r:"冒泡魔藥大釜",tr:"魔藥大釜",u:"https://wanwanhsieh.github.io/potion-factory/",t:"線上網站",c:"#7d5fb0",d:"當一天藥水工廠的廠長，用三關小遊戲體驗製造業的批號追溯、投料防錯與缺料排程（線上為展示版）。",
+  k:["FastAPI","PostgreSQL","Vue 3","TypeScript"],p:["把 MES 的工單與批號追溯做成解謎遊戲","答案由資料查詢算出，不是寫死的"],s:"https://github.com/WanWanHsieh/potion-factory",img:"img/cauldron.webp"},
 ],
-/* 湖畔施工區：只放還沒上線的作品，最多 6 個。
+/* 湖畔施工區：只放還沒上線的作品，最多 5 個。
    在這裡加一筆，兩個版本都會依序蓋到下一塊空地，門票清單也會自動多一張。
    type 可選 booth（攤位）、balloon（熱氣球）、tower（自由落體塔）、teacup（咖啡杯，會加施工圍欄）。
    例：{n:"作品名稱",r:"路牌副標",tr:"門票直排字",u:"",t:"開發中",c:"#e9b874",d:"一句話說明",type:"booth"} */
